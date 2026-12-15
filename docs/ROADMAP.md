@@ -1,8 +1,8 @@
 # Køreplan
 
 ## Fase 1: Prototype på GitHub (i aften)
-- [ ] Opret repo og push denne mappe
-- [ ] Slå GitHub Pages til, så prototypen kan åbnes fra et link
+- [x] Opret repo og push denne mappe
+- [x] Slå GitHub Pages til, så prototypen kan åbnes fra et link
 - [x] Tilføj 3 screenshots til README'en
 - [ ] Vælg licens
 

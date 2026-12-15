@@ -4,7 +4,7 @@ En app, der gør det let for forældre at aftale legeaftaler mellem deres børn 
 
 > **Status:** klikbar prototype. Alt kører i browseren med opdigtede data, der er ingen server, og intet bliver delt med andre.
 
-**Prøv den:** https://johandeplace-cmd.github.io/legeaftale/ (virker, når GitHub Pages er slået til)
+**Prøv den:** https://johandeplace-cmd.github.io/legeaftale/
 
 <p>
   <img src="assets/ledige.png" alt="Ledige venner" width="260">
