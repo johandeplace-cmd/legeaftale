@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3e6">
+<title>Legeaftale prototype</title>
+<meta name="claude:search" content="Klikbar mobilprototype til at aftale legeaftaler mellem børn. Forældre melder barnets ledige tid og ser hvilke venner der er ledige samtidig, booker lege og styrer vennekredse. Udseende som klippet papir med cremefarvet baggrund, pæregule kartonknapper og iturevne bakker.">
+<meta name="description" content="Klikbar prototype af Legeaftale: forældre melder, hvornår barnet er ledigt, og ser hvilke venner der er ledige samtidig.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · theme: Hum (by request) · redesign: restyle · shape: app screen · scope: app · genre: playful · posture: full-palette · deal: manual · signature: the shared-free-time timeline, coral where two kids are free together · screen: phone column, torn-paper header with child switch and days, cards, floating tab bar · states: empty lists drawn, no network states (dummy data) */
+/* Hallmark · critique: cut paper and card stock carry the warmth; pear is the action and "ledig", coral only shared time and alerts, blue only links and focus, mint is yes; drawn avatars stay as the one illustrated thing */
+/* Hallmark · waive 24b · spacing kept from v2 (7px, 10px, 14px steps) · restyle keeps the layout and its rhythm; respacing every screen is a layout change the owner did not ask for */
+/* Hallmark · waive 12 · overshoot ease on .btn · Hum declares a spring posture on the primary control only */
+:root{color-scheme:light dark;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .12 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+--fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+--out:light-dark(oklch(91% .022 95),oklch(13% .012 255));
+--bg:light-dark(oklch(97% .012 95),oklch(18% .014 255));
+--card:light-dark(oklch(98.8% .007 95),oklch(24% .016 255));
+--surf:light-dark(oklch(94.5% .018 95),oklch(29% .016 255));
+--line:light-dark(oklch(87% .016 95),oklch(36% .016 255));
+--edge:light-dark(oklch(83% .04 88),oklch(14% .012 255));
+--ink:light-dark(oklch(20% .014 255),oklch(96% .012 95));
+--mut:light-dark(oklch(47% .014 255),oklch(76% .014 95));
+--act:oklch(87% .175 96);--act-deep:light-dark(oklch(72% .16 92),oklch(64% .14 92));--on-act:oklch(20% .014 255);
+--pri:light-dark(oklch(56% .2 25),oklch(76% .15 24));
+--loud:light-dark(oklch(70% .2 22),oklch(70% .18 22));--on-loud:oklch(20% .014 255);
+--pri2:light-dark(oklch(93% .085 96),oklch(34% .06 96));
+--sun:oklch(87% .175 96);--sun-deep:light-dark(oklch(66% .15 88),oklch(84% .16 94));
+--ok:light-dark(oklch(48% .12 155),oklch(80% .14 152));--mint:oklch(82% .15 152);--mint-deep:light-dark(oklch(62% .14 155),oklch(58% .12 155));
+--wait:light-dark(oklch(55% .12 70),oklch(84% .13 85));
+--no:light-dark(oklch(54% .19 22),oklch(76% .14 22));
+--link:light-dark(oklch(50% .17 250),oklch(78% .11 250));--focus:light-dark(oklch(50% .17 250),oklch(78% .11 250));
+--blue:oklch(50% .17 250);--blue-deep:oklch(40% .15 252);--sugar:light-dark(oklch(89% .035 236),oklch(32% .04 245));
+--paper-on-dark:oklch(97% .012 95);
+--sky1:light-dark(oklch(89% .035 236),oklch(22% .03 258));--sky2:light-dark(oklch(94.5% .02 200),oklch(27% .035 258));
+--hill1:light-dark(oklch(91.5% .045 135),oklch(31% .04 150));--hill2:light-dark(oklch(80% .14 150),oklch(40% .08 152));
+--sunc:light-dark(oklch(87% .175 96),oklch(93% .04 95));--cloud:light-dark(oklch(99.2% .006 95 / .95),oklch(99% 0 0 / .08));--star:light-dark(transparent,oklch(98% .006 95));
+--map:light-dark(oklch(95% .022 118),oklch(26% .02 255));--road:light-dark(oklch(99% .006 95),oklch(34% .02 255));--park:light-dark(oklch(88% .07 150),oklch(34% .06 155));--water:light-dark(oklch(89% .035 236),oklch(32% .05 245));
+--k-skole:light-dark(oklch(50% .17 250),oklch(76% .12 250));--k-fritid:light-dark(oklch(56% .13 55),oklch(80% .12 65));--k-familie:light-dark(oklch(56% .2 25),oklch(76% .15 24));--k-lokal:light-dark(oklch(48% .12 155),oklch(80% .14 152));--k-past:light-dark(oklch(91% .022 95),oklch(32% .016 255));
+--shade:oklch(20% .014 255);--black:oklch(0% .005 255);--scrim:oklch(20% .014 255 / .45);
+--sh:0 1px 2px light-dark(oklch(20% .014 255 / .06),oklch(0% 0 0 / .3)),0 12px 28px -14px light-dark(oklch(20% .014 255 / .22),oklch(0% 0 0 / .5));
+--sh-paper:drop-shadow(0 0 .6px oklch(20% .014 255 / .3)) drop-shadow(1.5px 2.5px 1.5px oklch(20% .014 255 / .1)) drop-shadow(6px 14px 16px oklch(20% .014 255 / .13));
+--display:"Chillax","Fredoka",ui-rounded,ui-sans-serif,system-ui,sans-serif;--font:var(--display);
+--snap:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+--torn:polygon(0 0,100% 0,100.0% calc(100% - 5.0px),97.73% calc(100% - 8.6px),95.45% calc(100% - 11.4px),93.18% calc(100% - 5.4px),90.91% calc(100% - 6.6px),88.64% calc(100% - 9.7px),86.36% calc(100% - 5.5px),84.09% calc(100% - 6.4px),81.82% calc(100% - 10.4px),79.55% calc(100% - 4.6px),77.27% calc(100% - 3.5px),75.0% calc(100% - 5.5px),72.73% calc(100% - 7.4px),70.45% calc(100% - 6.0px),68.18% calc(100% - 10.1px),65.91% calc(100% - 7.7px),63.64% calc(100% - 4.4px),61.36% calc(100% - 11.5px),59.09% calc(100% - 5.5px),56.82% calc(100% - 3.9px),54.55% calc(100% - 6.2px),52.27% calc(100% - 5.3px),50.0% calc(100% - 9.9px),47.73% calc(100% - 5.4px),45.45% calc(100% - 10.8px),43.18% calc(100% - 6.2px),40.91% calc(100% - 9.6px),38.64% calc(100% - 10.6px),36.36% calc(100% - 8.0px),34.09% calc(100% - 6.8px),31.82% calc(100% - 4.0px),29.55% calc(100% - 9.6px),27.27% calc(100% - 8.4px),25.0% calc(100% - 3.7px),22.73% calc(100% - 3.6px),20.45% calc(100% - 8.5px),18.18% calc(100% - 3.3px),15.91% calc(100% - 7.1px),13.64% calc(100% - 5.5px),11.36% calc(100% - 5.9px),9.09% calc(100% - 7.3px),6.82% calc(100% - 5.6px),4.55% calc(100% - 8.2px),2.27% calc(100% - 4.2px),0.0% calc(100% - 7.6px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow-x:clip}
+body{background:var(--grain),var(--fibre),var(--out);color:var(--ink);font:500 16px/1.45 var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:translate .12s var(--snap),background-color .2s,color .2s,box-shadow .2s}
+button:active{translate:0 1px}
+a{color:var(--link);font-weight:600}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;transition:none}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{position:relative;max-width:440px;height:100%;margin:0 auto;background:var(--grain),var(--fibre),var(--bg);display:flex;flex-direction:column;overflow:hidden;overflow:clip}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px var(--line),0 30px 80px -20px color-mix(in oklab,var(--shade) 25%,transparent)}}
+header{position:relative;color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 26px;background:var(--grain),var(--fibre),linear-gradient(180deg,var(--sky1),var(--sky2));clip-path:var(--torn);overflow:hidden;flex:none}
+.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cl{animation:drift 9s ease-in-out infinite alternate}
+.cl.b{animation-duration:13s}
+@keyframes drift{to{transform:translateX(14px)}}
+.top,.days{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:600 25px/1 var(--display);letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.brand svg{width:28px;height:28px;flex:none}
+.kids{display:flex;gap:4px;background:var(--grain),color-mix(in oklab,var(--card) 80%,transparent);padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line),0 3px 0 0 var(--edge)}
+.kid{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);border-radius:99px;padding:3px 12px 3px 3px;min-height:40px;font-weight:600}
+.kid[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.days{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.days::-webkit-scrollbar,.sugs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:54px;border:0;border-radius:16px;background:var(--grain),var(--card);box-shadow:inset 0 0 0 1px var(--line),0 4px 0 0 var(--edge);color:var(--ink);padding:7px 0 8px;margin-bottom:4px;display:grid;justify-items:center;gap:1px}
+.day b{font:600 22px/1.05 var(--display);letter-spacing:-.03em}
+.day small{font-size:13px;font-weight:500;color:var(--mut)}
+.day i{width:7px;height:7px;border-radius:9px;background:transparent}
+.day i.on{background:var(--sun-deep)}
+.day[aria-pressed=true]{background:var(--grain),var(--ink);color:var(--bg);box-shadow:0 1px 0 0 var(--edge);translate:0 3px}
+.day[aria-pressed=true] small{color:color-mix(in oklab,var(--bg) 80%,transparent)}
+.day[aria-pressed=true] i.on{background:var(--act)}
+main{flex:1;overflow-y:auto;padding:18px 16px 140px;-webkit-overflow-scrolling:touch}
+h1{font:600 30px/1.04 var(--display);letter-spacing:-.03em;margin:0 0 4px;text-wrap:balance}
+h2{font:600 20px/1.15 var(--display);letter-spacing:-.02em;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+h2 .n{font:500 14px var(--font);letter-spacing:0;color:inherit}
+h3{margin:0;font:600 18px/1.15 var(--display);letter-spacing:-.02em}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.sub{margin:0 0 14px;color:var(--mut);font-weight:500;font-size:15px}
+.card{background:var(--grain),var(--card);border-radius:24px;padding:14px;box-shadow:var(--sh)}
+.list{background:var(--grain),var(--card);border-radius:24px;padding:4px 14px;box-shadow:var(--sh)}
+.status{position:relative;display:flex;align-items:center;gap:12px;background:var(--grain),var(--fibre),var(--act);color:var(--on-act);border-radius:24px;padding:16px;overflow:hidden;box-shadow:0 5px 0 0 var(--act-deep),0 14px 24px -12px color-mix(in oklab,var(--shade) 30%,transparent)}
+.status .lbl{font-weight:500;font-size:14px}
+.status b{font:600 30px/1 var(--display);letter-spacing:-.03em;display:block;margin-top:2px}
+.status .sunpic{position:absolute;right:-18px;top:-22px;width:110px;height:110px;opacity:.35;color:var(--card)}
+.status .btn{margin-left:auto;background:var(--on-act);color:var(--act);position:relative;box-shadow:0 3px 0 0 color-mix(in oklab,var(--black) 35%,transparent)}
+.status.off{display:block;background:var(--grain),var(--card);color:var(--ink);box-shadow:var(--sh)}
+.status.off b{font-size:22px;line-height:1.1}
+.ask{margin-top:12px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--grain),var(--card);border-radius:24px;padding:12px 12px 12px 14px;box-shadow:var(--sh)}
+.ask .ic{width:48px;height:48px;border-radius:16px;background:var(--pri2);color:var(--ink);display:grid;place-items:center}
+.ask .ic svg{width:26px;height:26px}
+.btn{--e:4px;border:0;border-radius:16px;min-height:46px;padding:0 20px;margin-bottom:var(--e);font-weight:600;background:var(--grain),var(--fibre),var(--act);color:var(--on-act);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 var(--e) 0 0 var(--act-deep),2px calc(var(--e) + 4px) 10px -4px color-mix(in oklab,var(--shade) 30%,transparent);text-decoration:none;transition:translate .14s var(--spring),box-shadow .14s var(--snap),background-color .2s}
+.btn:hover{translate:0 -1px}
+.btn:active{--e:1px;translate:0 3px}
+.btn.ghost{background:var(--grain),var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 var(--e) 0 0 var(--edge);transition-timing-function:var(--snap)}
+.btn.soft{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 var(--e) 0 0 var(--edge);transition-timing-function:var(--snap)}
+.btn.ok{background:var(--grain),var(--fibre),var(--mint);color:var(--on-act);box-shadow:0 var(--e) 0 0 var(--mint-deep);transition-timing-function:var(--snap)}
+.btn.sm{--e:3px;min-height:38px;padding:0 15px;font-size:14px;border-radius:14px}
+.btn.wide{width:100%}
+.btn:disabled{background:var(--surf);color:var(--mut);cursor:not-allowed;--e:0px;translate:none;box-shadow:inset 0 0 0 1px var(--line)}
+.icb{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;color:var(--ink)}
+.icb[aria-pressed=true]{background:var(--mint);color:var(--on-act)}
+.icb.down[aria-pressed=true]{background:var(--loud);color:var(--on-loud)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px}
+.chip{flex:none;border:0;min-height:40px;border-radius:99px;padding:0 15px;background:var(--grain),var(--card);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 0 var(--edge);margin-bottom:3px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.chip.sm{min-height:34px;font-size:14px;padding:0 12px}
+.sheet .chip,.share .chip,.card .chip{box-shadow:inset 0 0 0 1px var(--line);background:var(--surf);margin-bottom:0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip .n{font-size:13px;opacity:.7;font-weight:500}
+.dot{width:10px;height:10px;border-radius:9px;flex:none;display:inline-block}
+.av{position:relative;flex:none;display:inline-block;width:44px;height:44px;line-height:0}
+.av svg{width:100%;height:100%;display:block}
+.av.s{width:34px;height:34px}.av.xs{width:30px;height:30px}.av.l{width:64px;height:64px}
+.av em{position:absolute;right:-2px;bottom:-2px;width:15px;height:15px;border-radius:9px;border:2.5px solid var(--card)}
+.av .star{position:absolute;right:-4px;top:-4px;width:18px;height:18px;color:var(--sun-deep)}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);margin:10px 42px 0 56px;font-size:12px;font-weight:500;color:var(--mut)}
+.fr{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:12px 0;border-bottom:1px solid var(--line)}
+.fr:last-child,.dl:last-child,.fl:last-child{border-bottom:0}
+.fr:active,.dl:active,.fl:active,.sw:active{transform:none}
+.nm{font-weight:600;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.nm small{font-weight:500;color:var(--mut);font-size:13px}
+.trk{position:relative;height:14px;border-radius:8px;background:var(--surf);margin:7px 0 5px;overflow:hidden}
+.trk span{position:absolute;top:0;bottom:0;border-radius:8px}
+.trk .me{background:color-mix(in oklab,var(--sun) 70%,transparent)}
+.trk .fw{opacity:.3}
+.trk .ev{background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px)}
+.trk .ov{background:repeating-linear-gradient(-45deg,var(--loud) 0 6px,color-mix(in oklab,var(--loud) 80%,var(--card)) 6px 12px)}
+.trk .now{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.when{font-size:13px;color:var(--mut)}
+.when b{color:var(--ink);white-space:nowrap}
+.tick{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s}
+.fr[aria-pressed=true] .tick{background:var(--act);border-color:var(--act-deep);color:var(--on-act)}
+.fr[aria-pressed=true] .tick svg{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3)}}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.tag svg{width:13px;height:13px}
+.sugs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.sug{flex:none;width:min(290px,82%);scroll-snap-align:start;background:var(--grain),var(--card);border-radius:24px;padding:14px;box-shadow:var(--sh);display:grid;gap:10px;align-content:space-between}
+.sug p{margin:0;font-size:15px;font-weight:500}
+.sug .why{display:flex;gap:4px;flex-wrap:wrap}
+.cta{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:5;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:24px;padding:10px 10px 10px 12px;box-shadow:0 14px 34px -8px color-mix(in oklab,var(--shade) 40%,transparent);animation:up .3s var(--snap)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.stack{display:flex;flex:none}
+.stack .av{margin-left:-10px}
+.stack .av:first-child{margin-left:0}
+.stack .av svg{border-radius:50%;box-shadow:0 0 0 2.5px var(--ring,var(--card))}
+.cta .stack{--ring:var(--ink)}
+.cta .btn{margin-left:auto}
+nav{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--grain),var(--fibre),var(--card);border-radius:24px;padding:6px;box-shadow:0 0 0 1px var(--line),0 4px 0 0 var(--edge),0 16px 30px -10px light-dark(color-mix(in oklab,var(--shade) 25%,transparent),color-mix(in oklab,var(--black) 60%,transparent))}
+nav a{display:grid;justify-items:center;gap:1px;padding:7px 0 6px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:600;position:relative;border-radius:18px;transition:background-color .25s,color .25s}
+nav a[aria-current=page]{color:var(--on-act);background:var(--act)}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+nav .badge{position:absolute;top:2px;left:calc(50% + 5px);background:var(--loud);color:var(--on-loud);border-radius:99px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px;box-shadow:0 0 0 2px var(--card)}
+.play{background:var(--grain),var(--card);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.ph{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.date{border-radius:16px;text-align:center;padding:6px 0 7px;color:var(--on-act);background-image:var(--grain),var(--fibre)}
+.date b{display:block;font:600 26px/1 var(--display);letter-spacing:-.03em}
+.date small{display:block;font-size:12px;font-weight:500}
+.t-own{background-color:var(--loud)}
+.t-inv{background-color:var(--blue);color:var(--paper-on-dark)}
+.t-open{background-color:var(--mint)}
+.t-in{background-color:var(--sugar);color:var(--ink)}
+.t-sug{background-color:var(--act)}
+.t-past{background-color:var(--k-past);color:var(--mut)}
+.kind{font-size:13px;font-weight:500;color:var(--mut)}
+.meta{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:14px}
+.meta li{display:flex;gap:8px;align-items:center;color:var(--mut)}
+.meta li b{color:var(--ink)}
+.bubble{background:var(--surf);border-radius:16px 16px 16px 4px;padding:10px 12px;margin-top:12px;font-size:14px}
+.alert{display:flex;gap:8px;align-items:flex-start;background:color-mix(in srgb,var(--wait) 14%,transparent);border-radius:14px;padding:8px 12px;font-size:14px;margin-top:10px}
+.alert svg{color:var(--wait);margin-top:2px}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pp{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--surf);border-radius:99px;padding:3px 12px 3px 3px}
+.pp .av em{border-color:var(--surf)}
+.openbox{margin-top:12px;background:color-mix(in oklab,var(--mint) 22%,transparent);border-radius:16px;padding:10px 12px}
+.openbox .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ok);flex-wrap:wrap}
+.seats{display:flex;gap:4px;margin-top:8px}
+.seats i{flex:1;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.seats i.f{background:var(--ok)}
+.mapw{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;height:96px;background:var(--map)}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%}
+.mapw a{position:absolute;right:8px;bottom:8px;background:var(--card);color:var(--link);border-radius:99px;padding:5px 12px;font-size:13px;text-decoration:none;box-shadow:var(--sh)}
+.mapw .addr{position:absolute;left:8px;top:8px;background:var(--card);border-radius:10px;padding:3px 9px;font-size:12px;font-weight:600;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.remind{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-weight:500;margin-top:10px}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;border:0;background:transparent;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.dl b{font-weight:600}
+.dl .v{font-weight:600;white-space:nowrap;font-size:15px}
+.dl .v.free{color:var(--ok)}
+.dl .trk{grid-column:1/-1;height:8px;margin:2px 0 0}
+.dl .evs{grid-column:1/-1;font-size:12px;color:var(--mut);font-weight:500}
+.empty{text-align:center;padding:26px 14px;color:var(--mut)}
+.empty .pic{width:84px;height:84px;margin:0 auto 8px;display:block}
+.fl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.fl b{font-weight:600}
+.free{font-weight:600;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.free.today{color:var(--ok);background:color-mix(in oklab,var(--mint) 25%,transparent);padding:3px 10px;border-radius:99px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.share .chip{justify-content:flex-start}
+.search{position:relative;margin-top:10px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.search input[type=search]{padding-left:42px}
+input[type=text],input[type=search],input[type=tel],input[type=email],select,textarea{width:100%;font-size:16px;border:1px solid var(--mut);background:var(--card);border-radius:14px;padding:10px 12px;min-height:48px;transition:border-color .2s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--focus);outline:3px solid color-mix(in oklab,var(--focus) 35%,transparent);outline-offset:0}
+textarea{min-height:80px;resize:vertical}
+label.l{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:var(--grain),var(--surf);border-radius:16px;padding:12px 14px;text-align:left;margin-top:12px}
+.sw .k{width:52px;height:32px;border-radius:99px;background:var(--line);box-shadow:inset 0 1px 2px color-mix(in oklab,var(--shade) 15%,transparent);position:relative;flex:none;transition:background .2s}
+.sw .k::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--card);transition:transform .25s var(--snap);box-shadow:0 2px 0 0 var(--edge)}
+.sw[aria-pressed=true] .k{background:var(--mint-deep)}
+.sw[aria-pressed=true] .k::after{transform:translateX(20px)}
+.card .sw{background:transparent;padding:10px 0;margin:0;border-radius:0;border-bottom:1px solid var(--line)}
+.card .sw:last-of-type{border-bottom:0}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:46px;height:46px;border-radius:50%;border:0;background:var(--grain),var(--card);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 0 var(--edge);font-size:22px;font-weight:600}
+.step b{font:600 24px var(--display);min-width:2ch;text-align:center}
+.warn{background:color-mix(in srgb,var(--wait) 16%,transparent);border-radius:14px;padding:9px 12px;font-size:14px;margin-top:10px}
+.hint{font-size:13px;color:var(--mut);font-weight:500;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--mut);font-weight:500;font-size:14px}
+.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.idcard{position:relative;border-radius:24px;padding:16px;color:var(--on-loud);background:var(--grain),var(--fibre),var(--loud);box-shadow:0 5px 0 0 color-mix(in oklab,var(--loud) 70%,var(--on-loud)),0 14px 24px -12px color-mix(in oklab,var(--shade) 30%,transparent);overflow:hidden}
+.idcard.blue{color:var(--paper-on-dark);background:var(--grain),var(--fibre),var(--blue);box-shadow:0 5px 0 0 var(--blue-deep),0 14px 24px -12px color-mix(in oklab,var(--shade) 30%,transparent)}
+.idcard .kv dt{color:inherit;opacity:.8}
+.idcard .kv dd a{color:inherit}
+.idcard .mut{color:inherit;opacity:.75}
+.idcard .btn{background:color-mix(in oklab,var(--card) 24%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--card) 40%,transparent);color:inherit}
+.idcard::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:color-mix(in oklab,var(--card) 14%,transparent);pointer-events:none}
+.cal{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cal:last-child{border-bottom:0}
+.cal .lg{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:600 17px var(--display);color:var(--paper-on-dark)}
+.bal{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0}
+.balbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surf);margin-top:4px}
+.balbar i{display:block}
+details.card summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+details.card summary::-webkit-details-marker{display:none}
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--grain),var(--fibre),var(--card);border-radius:30px 30px 0 0;max-height:92%;overflow-y:auto;padding:8px 18px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateY(105%);visibility:hidden;transition:transform .32s var(--snap),visibility 0s .32s;box-shadow:0 -10px 40px -10px color-mix(in oklab,var(--shade) 30%,transparent)}
+.sheet.on{transform:none;visibility:visible;transition:transform .38s var(--snap)}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h2{margin-top:4px;font-size:26px}
+.toast{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;font-weight:600;transform:translateY(40px);opacity:0;pointer-events:none;transition:transform .35s var(--snap),opacity .25s;box-shadow:0 12px 30px -8px color-mix(in oklab,var(--shade) 35%,transparent)}
+.toast.on{transform:none;opacity:1}
+.toast i{width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center;flex:none;color:var(--on-act)}
+.notif{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:35;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;background:var(--grain),var(--card);color:var(--ink);border-radius:22px;padding:12px 14px;box-shadow:0 0 0 1px var(--line),0 14px 40px -10px color-mix(in oklab,var(--shade) 35%,transparent);transform:translateY(-140%);transition:transform .45s var(--snap);cursor:pointer}
+.notif.on{transform:none}
+.notif .ai{width:38px;height:38px;border-radius:10px;background:var(--sugar);display:grid;place-items:center}
+.notif small{font-size:12px;color:var(--mut);font-weight:500}
+.notif b{display:block;font-size:15px}
+.notif span{font-size:14px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:24px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--mut);font-weight:500;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.anim .rise{animation:rise .45s var(--snap) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.45}}
+.cf{position:absolute;top:30%;left:50%;width:9px;height:14px;border-radius:3px;z-index:40;pointer-events:none;animation:cf 1.1s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <svg class="scene" viewBox="0 0 440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="var(--star)"><circle cx="40" cy="30" r="1.3"/><circle cx="120" cy="18" r="1"/><circle cx="210" cy="44" r="1.4"/><circle cx="300" cy="22" r="1"/><circle cx="170" cy="70" r="1"/><circle cx="420" cy="80" r="1.2"/><circle cx="70" cy="86" r="1"/></g>
+      <circle cx="378" cy="58" r="40" fill="var(--sunc)" opacity=".18"/>
+      <circle cx="378" cy="58" r="24" fill="var(--sunc)"/>
+      <g class="cl" fill="var(--cloud)"><ellipse cx="96" cy="64" rx="30" ry="11"/><ellipse cx="112" cy="56" rx="17" ry="12"/><ellipse cx="84" cy="58" rx="12" ry="9"/></g>
+      <g class="cl b" fill="var(--cloud)"><ellipse cx="262" cy="34" rx="24" ry="8"/><ellipse cx="274" cy="28" rx="13" ry="9"/></g>
+      <path d="M0 150 Q110 110 220 140 T440 126 V200 H0z" fill="var(--hill1)"/>
+      <g><rect x="352" y="112" width="5" height="22" rx="2" fill="var(--hill2)"/><circle cx="354.5" cy="106" r="14" fill="var(--hill2)"/><circle cx="348" cy="102" r="6" fill="var(--hill1)" opacity=".5"/></g>
+      <g><rect x="54" y="122" width="4" height="18" rx="2" fill="var(--hill2)"/><circle cx="56" cy="116" r="11" fill="var(--hill2)"/></g>
+      <path d="M0 176 Q140 146 260 170 T440 162 V200 H0z" fill="var(--hill2)"/>
+    </svg>
+    <div class="top"><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--act)"/><circle cx="10" cy="12" r="1.8" fill="var(--on-act)"/><circle cx="18" cy="12" r="1.8" fill="var(--on-act)"/><path d="M9 17q5 4.5 10 0" stroke="var(--on-act)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Legeaftale</div><div class="kids" id="kids"></div></div>
+    <div class="days" id="days" aria-label="Vælg dag"></div>
+  </header>
+  <main id="main"></main>
+  <div id="cta"></div>
+  <nav id="nav">
+    <a href="#hjem" data-t="hjem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ledige</a>
+    <a href="#ledig" data-t="ledig"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Min tid</a>
+    <a href="#aftaler" data-t="aftaler"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Aftaler</a>
+    <a href="#venner" data-t="venner"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>Venner</a>
+    <a href="#familie" data-t="familie"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16c.5-1.7 1.7-2.6 3.2-2.6s2.7.9 3.2 2.6M15 10h3M15 13.5h3"/></svg>Familie</a>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status"><i><svg class="i" aria-hidden="true" viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span id="toastt"></span></div>
+  <div class="notif" id="notif" role="status"></div>
+</div>
+<script>
+{
+const C={skole:{n:'Skole',c:'var(--k-skole)'},fritid:{n:'Fritidsinteresser',s:'Fritid',c:'var(--k-fritid)'},familie:{n:'Familie',c:'var(--k-familie)'},lokal:{n:'Lokalområdet',s:'Lokalt',c:'var(--k-lokal)'}};
+const CK=Object.keys(C);
+const DAYS=['søn','man','tir','ons','tor','fre','lør'];
+const DAYL=['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const T0=new Date();T0.setHours(12,0,0,0);
+const kAt=i=>{const d=new Date(T0);d.setDate(d.getDate()+i);return key(d)};
+const N=14;
+const DK=[...Array(N)].map((_,i)=>kAt(i));
+const parse=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+const off=k=>Math.round((parse(k)-T0)/864e5);
+const isWe=k=>{const g=parse(k).getDay();return g===0||g===6};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const dayName=k=>{const i=off(k);if(i===0)return 'I dag';if(i===1)return 'I morgen';if(i===-1)return 'I går';const d=parse(k);return cap(DAYL[d.getDay()])+' '+d.getDate()+'. '+MON[d.getMonth()]};
+const dayLow=k=>{const i=off(k);return i===0?'i dag':i===1?'i morgen':'på '+DAYL[parse(k).getDay()]};
+const fmt=h=>pad(Math.floor(h))+':'+(h%1?'30':'00');
+const span=w=>fmt(w[0])+'–'+fmt(w[1]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%2147483647;return h};
+const rng=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const ov=(a,b)=>{if(!a||!b)return null;const s=Math.max(a[0],b[0]),e=Math.min(a[1],b[1]);return e-s>=1?[s,e]:null};
+const lenFor=a=>a<=4?2:a<=6?2.5:a<=9?3:3.5;
+const listN=a=>a.length>1?a.slice(0,-1).join(', ')+' og '+a[a.length-1]:a[0]||'';
+const I={
+  clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  car:'<svg class="i" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3M6 19H3v-3"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>',
+  plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+  check:'<svg class="i" viewBox="0 0 24 24" style="stroke-width:3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  users:'<svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M17 14.6c2.6.4 4.2 2.1 4.6 5.1"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  repeat:'<svg class="i" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/></svg>',
+  star:'<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+  up:'<svg class="i" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.2 2.3 2.8L12.7 9H19a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 17.8 20H7"/></svg>',
+  down:'<svg class="i" viewBox="0 0 24 24"><path d="M7 13V4H4v9zM7 13l4 8c1.6 0 2.6-1.2 2.3-2.8L12.7 15H19a2 2 0 0 0 2-2.3l-1.2-6.8A2 2 0 0 0 17.8 4H7"/></svg>',
+  warn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+  eyeOff:'<svg class="i" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 4.5 10 6-.5.8-1.6 2.2-3.2 3.5M6.4 7.6C4.4 8.9 2.8 10.9 2 12c1 1.5 5 6 10 6 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  shield:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  copy:'<svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+  bolt:'<svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  spark:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  edit:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>'
+};
+const ic=(n,st)=>I[n].replace('class="i"',`class="i" style="${st}"`);
+const SKIN=['#f9d6b8','#f1c29c','#e3a878','#c88a58','#8f5b3c','#f6cfa9'];
+const HAIR=['#2b1d14','#5a3a22','#a8642a','#e6b24c','#22222e','#c4452b','#7a4a2a'];
+const BGS=['#ffd9cf','#cfe6ff','#d4f4e2','#fff0b5','#e6dcff','#ffdcee','#d8f1f6'];
+const SHIRT=['#ff5b45','#2f73f0','#14a66b','#ffb020','#8a5cf6','#e0457b','#0b93b5'];
+function face(p){
+  const r=rng(hash(p.id+'f'));r();
+  const sk=pick(r,SKIN),hr=pick(r,HAIR),bg=pick(r,BGS),sh=pick(r,SHIRT),st=Math.floor(r()*5),cid='c'+p.id;
+  const back=st===1?`<path d="M8.5 21c0-9 5-13.5 11.5-13.5S31.5 12 31.5 21v13h-23z" fill="${hr}"/>`:st===3?`<circle cx="8.5" cy="21" r="4.5" fill="${hr}"/><circle cx="31.5" cy="21" r="4.5" fill="${hr}"/>`:'';
+  const front=st===4?[12,16,20,24,28].map((x,i)=>`<circle cx="${x}" cy="${i%2?11:12.5}" r="4.6" fill="${hr}"/>`).join('')+`<circle cx="10.5" cy="16.5" r="3.4" fill="${hr}"/><circle cx="29.5" cy="16.5" r="3.4" fill="${hr}"/>`
+    :`<path d="M9.4 21c0-7.4 4.6-11 10.6-11s10.6 3.6 10.6 11c-2.2-3.4-5.6-5.6-9.6-5.8-1.4 1.7-4.4 3.4-8 3.6-1.6.6-2.8 1.2-3.6 2.2z" fill="${hr}"/>`+(st===2?`<circle cx="20" cy="7.5" r="4.3" fill="${hr}"/>`:'');
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="${cid}"><circle cx="20" cy="20" r="20"/></clipPath></defs><g clip-path="url(#${cid})"><rect width="40" height="40" fill="${bg}"/>${back}<path d="M7 42c1-7 6.5-9.5 13-9.5s12 2.5 13 9.5z" fill="${sh}"/><rect x="16.8" y="28" width="6.4" height="6" rx="2" fill="${sk}"/><circle cx="20" cy="21.5" r="10.2" fill="${sk}"/>${front}<circle cx="16.2" cy="22.4" r="1.45" fill="#1d1b3a"/><circle cx="23.8" cy="22.4" r="1.45" fill="#1d1b3a"/><circle cx="14" cy="25.6" r="1.9" fill="#ff7b7b" opacity=".45"/><circle cx="26" cy="25.6" r="1.9" fill="#ff7b7b" opacity=".45"/><path d="M17.2 26.4q2.8 2.5 5.6 0" stroke="#1d1b3a" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+const av=(f,cls,badge,star)=>`<span class="av ${cls||''}">${face(f)}${badge?`<em style="background:${badge}"></em>`:''}${star?`<span class="star">${I.star}</span>`:''}</span>`;
+const tagH=c=>`<span class="tag" style="background:color-mix(in srgb,${C[c].c} 15%,transparent);color:${C[c].c}">${C[c].s||C[c].n}</span>`;
+const pill=(t,col,icn)=>`<span class="tag" style="background:color-mix(in srgb,${col} 14%,transparent);color:${col}">${icn||''}${t}</span>`;
+function mapSvg(addr){
+  const r=rng(hash(addr));r();
+  const hs=[18+r()*20,58+r()*20,96+r()*14],vs=[30+r()*50,130+r()*50,230+r()*60];
+  const px=110+r()*100;
+  return `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="120" fill="var(--map)"/><rect x="${vs[1]+8}" y="${hs[0]+6}" width="${vs[2]-vs[1]-16}" height="${hs[1]-hs[0]-12}" rx="10" fill="var(--park)"/><path d="M-10 ${100+r()*20} C80 ${80+r()*20} 200 130 330 ${95+r()*20}" stroke="var(--water)" stroke-width="16" fill="none"/>${hs.map(y=>`<path d="M0 ${y}H320" stroke="var(--road)" stroke-width="${6+r()*4}"/>`).join('')}${vs.map(x=>`<path d="M${x} 0V120" stroke="var(--road)" stroke-width="${6+r()*4}"/>`).join('')}<path d="M${px-30} 0L${px+40} 120" stroke="var(--road)" stroke-width="10"/><g transform="translate(160 54)"><ellipse cx="0" cy="22" rx="9" ry="3" fill="#000" opacity=".18"/><path d="M0 22s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z" fill="#ff5b45"/><circle cx="0" cy="0" r="5" fill="#fff"/></g></svg>`;
+}
+const mapLink=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+const mapBox=(nm,ad)=>`<div class="mapw">${mapSvg(ad)}<span class="addr">${esc(nm)} · ${esc(ad.split(',')[0])}</span><a href="${mapLink(ad)}" target="_blank" rel="noopener">Åbn kort</a></div>`;
+const SUN='<svg class="sunpic" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g><circle cx="50" cy="50" r="22" fill="currentColor" opacity=".85"/></svg>';
+const EMPTYPIC='<svg class="pic" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="var(--surf)"/><path d="M20 66h44" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><path d="M26 66L36 24h12l10 42" stroke="var(--mut)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M38 24v22M46 24v22" stroke="var(--mut)" stroke-width="2" opacity=".6"/><rect x="34" y="46" width="16" height="4" rx="2" fill="var(--pri)"/></svg>';
+const PARKS=[['Legepladsen i Søparken','Søparken 1, 8260 Viby J'],['Byparkens legeplads','Parkvej 4, 8260 Viby J'],['Skovlegepladsen','Skovbrynet 20, 8260 Viby J']];
+const asciiMail=s=>s.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'oe').replace(/å/g,'aa').replace(/[^a-z]/g,'');
+const phone=s=>{const h=String(hash(s)).padStart(10,'0');return `2${h[3]} ${h[4]}${h[5]} ${h[6]}${h[7]} ${h[8]}${h[9]}`};
+
+function genAvail(id){
+  const a={};
+  DK.forEach((k,i)=>{
+    const r=rng(hash(id)+i*7919);r();
+    const p=i===0?.78:(isWe(k)?.5:.62);
+    if(r()>p)return;
+    if(isWe(k))a[k]=pick(r,[[9.5,12],[10,15],[13,17],[10,16.5],[14,18]]);
+    else a[k]=[pick(r,[13.5,14,14,15,15.5]),pick(r,[16,16.5,17,17.5,18])];
+  });
+  return a;
+}
+function mkFriend(f){
+  const [id,name,age,parent,kid,circles,tag,last,status]=f;
+  const r=rng(hash(id+'c'));r();
+  const p2=pick(r,['Mads','Sanne','Kasper','Lene','Morten','Trine','Anders','Helle','Nikolaj','Pernille']);
+  const street=circles.includes('lokal')?'Søparken':pick(r,['Kirkevej','Birkealle','Skolegade','Engvej','Rosenvænget','Bakkedraget','Lærkevej']);
+  return {id,name,age,parent,kid,circles,tag,status:status||'ven',avail:genAvail(id),last,rating:0,
+    host:{us:Math.floor(r()*4),them:Math.floor(r()*4)},
+    card:{parents:[[parent,phone(id+'1'),asciiMail(parent)+'@eksempel.dk'],[p2,phone(id+'2'),asciiMail(p2)+'@eksempel.dk']],addr:`${street} ${2+Math.floor(r()*40)}, 8260 Viby J`,note:pick(r,['Ring hellere end sms','Sms er bedst','Vi tjekker beskeder om aftenen',''])},
+    kort:{allergy:pick(r,['Ingen','Ingen','Nødder','Laktose','Ingen','Gluten']),pets:pick(r,['Ingen','Hund','Kat','Ingen','Kanin']),pickup:`${parent}, ${p2}${r()<.4?', mormor':''}`,phone:'',note:''}};
+}
+function seed(){
+  const F=[
+    ['freja','Freja',7,'Mette','ida',['skole'],'1.B',4],
+    ['oscar','Oscar',7,'Rasmus','ida',['skole','fritid'],'1.B · Fodbold',6],
+    ['alma','Alma',8,'Line','ida',['skole','lokal'],'2.A · Nabo',12],
+    ['karla','Karla',7,'Sara','ida',['fritid'],'Gymnastik',22],
+    ['lukas','Lukas',7,'Henrik','ida',['skole','lokal'],'1.B · Samme vej',9],
+    ['ella','Ella',6,'Camilla','ida',['familie'],'Kusine',30],
+    ['william','William',9,'Thomas','ida',['familie'],'Fætter',40],
+    ['sofie','Sofie',7,'Anne','ida',['lokal'],'Søparken',18],
+    ['emil','Emil',8,'Jakob','ida',['fritid'],'Spejder',25],
+    ['mathilde','Mathilde',7,'Jonas','ida',['skole'],'1.B',8],
+    ['victor','Victor',6,'Louise','ida',['lokal'],'Søparken',15],
+    ['agnes','Agnes',7,'Maria','ida',['skole','fritid'],'1.B · Gymnastik',11],
+    ['viggo','Viggo',7,'Kristian','ida',['fritid'],'Fodbold',99,'anmodning'],
+    ['liam','Liam',5,'Peter','noah',['skole'],'Mælkebøtten',5],
+    ['clara','Clara',5,'Julie','noah',['skole','lokal'],'Mælkebøtten · Nabo',10],
+    ['arthur','Arthur',4,'Camilla','noah',['familie'],'Fætter',14],
+    ['nora','Nora',5,'Signe','noah',['fritid'],'Svømning',19],
+    ['hugo','Hugo',6,'Martin','noah',['lokal'],'Søparken',7],
+    ['aya','Aya',5,'Nadia','noah',['skole'],'Mælkebøtten',12],
+    ['karl','Karl',5,'Simon','noah',['skole','fritid'],'Mælkebøtten · Svømning',21]
+  ];
+  const friends=F.map(mkFriend);
+  const fid=id=>friends.find(f=>f.id===id);
+  fid('arthur').card=JSON.parse(JSON.stringify(fid('ella').card));
+  fid('oscar').kort.allergy='Nødder';fid('sofie').kort.pets='Hund (Bobby)';
+  const mine={ida:{},noah:{}};
+  DK.forEach((k,i)=>{
+    if([0,1,3,4,7,8,10].includes(i))mine.ida[k]=isWe(k)?[10,16]:[14,17];
+    if([0,2,4,9].includes(i))mine.noah[k]=isWe(k)?[9.5,12.5]:[15,17];
+  });
+  fid('sofie').avail[DK[0]]=[14,17.5];fid('victor').avail[DK[0]]=[14.5,17];fid('lukas').avail[DK[0]]=[13,16];
+  const thu=DK.find((k,i)=>i>0&&i<8&&parse(k).getDay()===4)||DK[4];
+  mine.noah[thu]=[15,17.5];fid('karl').avail[thu]=[14.5,17.5];
+  const own='Søparken 8, 8260 Viby J';
+  const dp=(s,e,w1,w2)=>({drop:{who:w1,t:s},pick:{who:w2,t:e}});
+  const w1=isWe(DK[1]);
+  const plays=[
+    {id:'p1',kid:'ida',d:DK[3],s:14,e:16.5,host:'os',guests:[{id:'freja',st:'ja'},{id:'oscar',st:'ja'}],place:'Hjemme hos os',addr:own,...dp(14,16.5,'Vi står for det','Hver familie selv'),note:'',open:false,max:3,series:'s1'},
+    {id:'p1b',kid:'ida',d:DK[10],s:14,e:16.5,host:'os',guests:[{id:'freja',st:'afventer'},{id:'oscar',st:'afventer'}],place:'Hjemme hos os',addr:own,...dp(14,16.5,'Vi står for det','Hver familie selv'),note:'',open:false,max:3,series:'s1',st:'forslag'},
+    {id:'p2',kid:'ida',d:DK[1],s:w1?10:14,e:w1?13:17,host:'mathilde',me:'afventer',guests:[{id:'agnes',st:'ja'},{id:'karla',st:'afventer'}],place:'Hjemme hos Mathilde',addr:fid('mathilde').card.addr,...dp(w1?10:14,w1?13:17,'Hver familie selv','Hver familie selv'),note:'Vi bager boller og leger i haven. Husk tøj der må blive beskidt.',open:false,max:4},
+    {id:'p3',kid:'ida',d:DK[0],s:15,e:17,host:'sofie',me:null,guests:[{id:'victor',st:'ja'},{id:'lukas',st:'ja'}],place:PARKS[0][0],addr:PARKS[0][1],...dp(15,17,'Hver familie selv','Hver familie selv'),note:'Åben leg! Vi står ved svævebanen. Alle fra Søparken er velkomne.',open:true,max:6,circles:['lokal']},
+    {id:'p4',kid:'noah',d:DK[4],s:15,e:17,host:'clara',me:'afventer',guests:[{id:'liam',st:'ja'}],place:'Hjemme hos Clara',addr:fid('clara').card.addr,...dp(15,17,'Hver familie selv','Claras forælder'),note:'',open:true,max:4,circles:['skole']}
+  ];
+  const past=[
+    {id:'h1',kid:'ida',d:kAt(-2),s:14,e:16.5,host:'os',guests:[{id:'lukas',st:'ja'},{id:'alma',st:'ja'}],place:'Hjemme hos os',rating:null},
+    {id:'h2',kid:'noah',d:kAt(-3),s:15,e:17,host:'hugo',guests:[],place:'Hjemme hos Hugo',rating:null},
+    {id:'h3',kid:'ida',d:kAt(-9),s:10,e:13,host:'os',guests:[{id:'freja',st:'ja'}],place:PARKS[1][0],rating:1}
+  ];
+  const sh={skole:1,fritid:1,familie:1,lokal:1};
+  const kids={
+    ida:{id:'ida',name:'Ida',age:7,allergy:'Ingen',pets:'Kat (Misser)',phone:'',pickup:'Johan, mormor Grethe',note:'Elsker at tegne og bygge huler',wish:['karla','sofie'],hidden:[],share:{...sh}},
+    noah:{id:'noah',name:'Noah',age:5,allergy:'Æg',pets:'Kat (Misser)',phone:'',pickup:'Johan, mormor Grethe',note:'Sover middagslur til kl. 13 i weekenden',wish:['karl'],hidden:[],share:{...sh}}
+  };
+  return {v:3,day:DK[0],kid:'ida',sel:DK[0],filter:'alle',age:'alle',tab:'hjem',kids,mine,friends,plays,past,picked:[],
+    fam:{parents:[['Johan','',''],['','','']],addr:own,note:'Ring gerne, hvis noget ændrer sig'},
+    cal:{google:false,apple:false,aula:false},remind:{day:true,min:true}};
+}
+const LS='legeaftale-proto';
+let S;
+try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
+if(!S||S.v!==3||S.day!==DK[0])S=seed();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const KIDS=()=>Object.values(S.kids);
+const K=()=>S.kids[S.kid];
+const F=id=>S.friends.find(f=>f.id===id);
+const myFriends=()=>S.friends.filter(f=>f.kid===S.kid&&f.status==='ven');
+const ageOk=f=>S.age==='alle'||Math.abs(f.age-K().age)<=+S.age;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const upcoming=p=>p.d>=DK[0];
+
+function calEvents(){
+  const ev=[],wd=n=>DK.find((k,i)=>i>0&&parse(k).getDay()===n);
+  if(S.cal.google){ev.push({kid:'ida',d:wd(2),s:16,e:17,t:'Svømning',src:'Google'});ev.push({kid:'noah',d:wd(3),s:14,e:15,t:'Tandlæge',src:'Google'})}
+  if(S.cal.apple){ev.push({kid:'ida',d:wd(6),s:10,e:12,t:'Fødselsdag hos farmor',src:'Apple'});ev.push({kid:'noah',d:wd(6),s:10,e:12,t:'Fødselsdag hos farmor',src:'Apple'})}
+  if(S.cal.aula){ev.push({kid:'ida',d:wd(5),s:16,e:20,t:'SFO lukker kl. 16',src:'Aula'});ev.push({kid:'ida',d:wd(1),s:14,e:15,t:'Forældresamtale',src:'Aula'});ev.push({kid:'noah',d:wd(5),s:15,e:20,t:'Børnehaven lukker kl. 15',src:'Aula'})}
+  return ev;
+}
+const evFor=(kid,k)=>calEvents().filter(e=>e.kid===kid&&e.d===k);
+function freeWin(kid,k){
+  const base=isWe(k)?[10,17]:[14,18],evs=evFor(kid,k).sort((a,b)=>a.s-b.s);let best=null,cur=base[0];
+  for(const e of evs.concat([{s:base[1],e:base[1]}])){const g=[cur,Math.min(e.s,base[1])];if(g[1]-g[0]>=1&&(!best||g[1]-g[0]>best[1]-best[0]))best=g;cur=Math.max(cur,e.e)}
+  return best;
+}
+
+function toast(t){const el=$('toast');$('toastt').textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)}
+function notify(title,text){const n=$('notif');n.innerHTML=`<span class="ai"><svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="var(--act)"/><circle cx="10.5" cy="12.5" r="1.5" fill="var(--on-act)"/><circle cx="17.5" cy="12.5" r="1.5" fill="var(--on-act)"/><path d="M10 16.5q4 3.6 8 0" stroke="var(--on-act)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><div><small>Legeaftale, nu</small><b>${esc(title)}</b><span>${esc(text)}</span></div>`;n.classList.add('on');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('on'),5200)}
+function confetti(){
+  if(reduce)return;const app=$('app'),cols=['var(--loud)','var(--act)','var(--blue)','var(--mint)','var(--k-fritid)','var(--sugar)'];
+  for(let i=0;i<30;i++){const s=document.createElement('span');s.className='cf';const a=Math.random()*Math.PI*2,d=90+Math.random()*130;s.style.cssText=`background:${cols[i%cols.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+120}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*80}ms`;app.appendChild(s);setTimeout(()=>s.remove(),1300)}
+}
+
+function renderHead(){
+  $('kids').innerHTML=KIDS().map(k=>`<button class="kid" data-act="kid" data-id="${k.id}" aria-pressed="${k.id===S.kid}">${av(k,'xs')}${esc(k.name)}</button>`).join('');
+  const m=S.mine[S.kid];
+  $('days').innerHTML=DK.map((k,i)=>{const d=parse(k);return `<button class="day" data-act="day" data-k="${k}" aria-pressed="${k===S.sel}"><small>${i===0?'i dag':DAYS[d.getDay()]}</small><b>${d.getDate()}</b><i class="${m[k]?'on':''}"></i></button>`}).join('');
+  $('days').style.display=(S.tab==='hjem')?'':'none';
+}
+const L=h=>((h-8)/12*100).toFixed(2)+'%',W=w=>((w[1]-w[0])/12*100).toFixed(2)+'%';
+function nowMark(k){if(k!==DK[0])return '';const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>8&&h<20?`<span class="now" style="left:${L(h)}"></span>`:''}
+function track(my,fw,o,c,k,evs){
+  return `<div class="trk">${(evs||[]).map(e=>`<span class="ev" style="left:${L(e.s)};width:${W([e.s,Math.min(e.e,20)])}"></span>`).join('')}${my?`<span class="me" style="left:${L(my[0])};width:${W(my)}"></span>`:''}${fw?`<span class="fw" style="left:${L(fw[0])};width:${W(fw)};background:${c}"></span>`:''}${o?`<span class="ov" style="left:${L(o[0])};width:${W(o)}"></span>`:''}${nowMark(k)}</div>`;
+}
+
+function suggestions(){
+  const kid=K(),out=[];
+  myFriends().forEach(f=>{
+    const k=DK.slice(0,7).find(k=>ov(S.mine[kid.id][k],f.avail[k])&&!S.plays.some(p=>p.kid===kid.id&&p.d===k&&pIds(p).includes(f.id)));
+    if(!k)return;
+    const wish=kid.wish.includes(f.id),gap=Math.abs(f.age-kid.age);
+    const score=Math.min(f.last,42)/7*2+(wish?3:0)+f.rating*1.5-gap*1.2-off(k)*.15;
+    const tags=[];
+    if(f.last>=14)tags.push(pill(`${Math.round(f.last/7)} uger siden`,'var(--k-familie)',I.clock));
+    if(wish)tags.push(pill('Ønskeliste','var(--wait)',I.star));
+    if(f.rating>0)tags.push(pill('Tommel op sidst','var(--ok)',I.up));
+    if(gap===0)tags.push(pill('Samme alder','var(--link)'));else if(gap===1)tags.push(pill('Næsten samme alder','var(--link)'));
+    out.push({f,k,score,o:ov(S.mine[kid.id][k],f.avail[k]),long:f.last>=14,tags});
+  });
+  return out.sort((a,b)=>b.score-a.score).slice(0,4);
+}
+
+function home(){
+  const k=S.sel,kid=K(),my=S.mine[kid.id][k];
+  const avail=myFriends().filter(f=>f.avail[k]&&ageOk(f));
+  const rows=avail.map(f=>({f,o:my?ov(my,f.avail[k]):f.avail[k]}));
+  const base=rows.filter(x=>x.o);
+  const cnt=c=>base.filter(x=>c==='alle'||x.f.circles.includes(c)).length;
+  const inF=x=>S.filter==='alle'||x.f.circles.includes(S.filter);
+  const match=base.filter(inF).sort((a,b)=>(b.o[1]-b.o[0])-(a.o[1]-a.o[0]));
+  const other=rows.filter(x=>!x.o&&inF(x));
+  const openPlays=S.plays.filter(p=>p.kid===kid.id&&p.d===k&&p.open&&p.host!=='os'&&p.me!=='ja'&&p.me!=='nej');
+  const booked=S.plays.filter(p=>p.kid===kid.id&&p.d===k&&!p.st&&(p.host==='os'||p.me==='ja'));
+  const evs=evFor(kid.id,k);
+  let h=`<h1 class="rise">${match.length?`${match.length} ${match.length===1?'ven':'venner'} kan lege med ${esc(kid.name)}`:`Hvem kan lege med ${esc(kid.name)}?`}</h1><p class="sub rise">${dayName(k)}${evs.length?' · '+evs.map(e=>`${esc(e.t)} ${span([e.s,e.e])}`).join(', '):''}</p>`;
+  h+=my?`<div class="status rise" style="--i:1">${SUN}<div style="position:relative"><span class="lbl">${esc(kid.name)} er meldt ledig</span><b>${span(my)}</b></div><button class="btn sm" data-act="editday" data-k="${k}">Ændr</button></div>`
+       :`<div class="status off rise" style="--i:1"><b>${esc(kid.name)} er ikke meldt ledig ${off(k)===0?'i dag':'denne dag'}</b><p class="mut small" style="margin:4px 0 12px">Meld ledig, så kan vennerne se det, og du ser hvem der passer.</p><div class="row">${(isWe(k)?[[10,13],[13,17],[10,16]]:[[14,17],[13,18],[15,17]]).map(w=>`<button class="btn sm" data-act="quick" data-k="${k}" data-w="${w}">${span(w)}</button>`).join('')}<button class="btn sm ghost" data-act="editday" data-k="${k}">Anden tid</button></div></div>`;
+  h+=`<div class="ask rise" style="--i:2"><span class="ic">${I.bolt}</span><div><b>Er I frie ${dayLow(k)}?</b><div class="mut small">Spørg alle ledige i en kreds. Første ja får legen.</div></div><button class="btn sm" data-act="askall">Spørg</button></div>`;
+  if(booked.length)h+=`<div class="card small rise" style="--i:2;margin-top:12px;display:flex;gap:10px;align-items:center"><span class="stack">${booked.flatMap(p=>pIds(p)).slice(0,3).map(id=>F(id)).filter(Boolean).map(f=>av(f,'xs')).join('')}</span><span><b>Allerede aftalt:</b> ${booked.map(p=>`${span([p.s,p.e])} med ${names(p)}`).join(' · ')}</span></div>`;
+  const sg=suggestions();
+  if(sg.length)h+=`<h2 class="rise" style="--i:3">${ic('spark','color:var(--pri)')} Forslag til ${esc(kid.name)}</h2><div class="sugs rise" style="--i:3">${sg.map(s=>`<div class="sug"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="stack">${av(kid,'s')}${av(s.f,'s')}</span><h3 style="font-size:17px">${esc(kid.name)} og ${esc(s.f.name)}</h3></div><p>${s.long?`De har ikke leget i ${Math.round(s.f.last/7)} uger og er begge ledige`:'Begge er ledige'} ${dayLow(s.k)} ${span(s.o)}.</p><div class="why">${s.tags.join('')}</div><button class="btn sm" data-act="sugbook" data-id="${s.f.id}" data-k="${s.k}">Book ${dayLow(s.k)}</button></div>`).join('')}</div>`;
+  if(openPlays.length)h+=`<h2 class="rise" style="--i:3">Åben leg ${off(k)===0?'i dag':'denne dag'}</h2>`+openPlays.map(p=>playCard(p,3)).join('');
+  h+=`<h2 class="rise" style="--i:4">${my?'Ledige samtidig med '+esc(kid.name):'Ledige venner'}</h2><div class="chips rise" style="--i:4" role="group" aria-label="Filtrér efter kreds"><button class="chip" data-act="filter" data-c="alle" aria-pressed="${S.filter==='alle'}">Alle <span class="n">${cnt('alle')}</span></button>${CK.map(c=>`<button class="chip" data-act="filter" data-c="${c}" aria-pressed="${S.filter===c}"><span class="dot" style="background:${C[c].c}"></span>${C[c].s||C[c].n} <span class="n">${cnt(c)}</span></button>`).join('')}</div><div class="chips rise" style="--i:4" role="group" aria-label="Filtrér efter alder">${[['alle','Alle aldre'],['1','±1 år'],['0',`Kun ${kid.age} år`]].map(a=>`<button class="chip sm" data-act="agef" data-a="${a[0]}" aria-pressed="${S.age===a[0]}">${a[1]}</button>`).join('')}</div>`;
+  if(match.length){
+    h+=`<p class="mut small rise" style="--i:5;margin:4px 0 10px">Tryk på en eller flere venner for at booke en leg.</p><div class="list rise" style="--i:5"><div class="scale"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>${match.map(x=>friendRow(x.f,my,x.o,k)).join('')}</div>`;
+    h+=`<div class="legend"><span><span class="dot" style="background:color-mix(in oklab,var(--sun) 70%,transparent)"></span>${esc(kid.name)} ledig</span><span><span class="dot" style="background:var(--loud)"></span>Fælles tid</span><span>${ic('star','width:14px;height:14px;color:#ffb400')}Ønskeliste</span></div>`;
+  }else h+=`<div class="list rise" style="--i:5"><div class="empty">${EMPTYPIC}<b style="color:var(--ink)">${avail.length?'Ingen med dette filter er ledige samtidig':'Ingen venner er meldt ledige endnu'}</b><br><button class="btn sm ghost" style="margin-top:12px" data-act="nextfree">Find næste dag med ledige venner</button></div></div>`;
+  if(other.length)h+=`<h2 class="rise" style="--i:6;font-size:17px;color:var(--mut)">Ledige på andre tidspunkter</h2><div class="list rise" style="--i:6">${other.map(x=>friendRow(x.f,my,null,k)).join('')}</div>`;
+  return h;
+}
+function friendRow(f,my,o,k){
+  const fw=f.avail[k],on=S.picked.includes(f.id),wish=K().wish.includes(f.id);
+  return `<button class="fr" data-act="pickf" data-id="${f.id}" aria-pressed="${on}">${av(f,'',null,wish)}<span><span class="nm">${esc(f.name)} <small>${f.age} år · ${esc(f.tag)}</small></span>${track(my,fw,o,C[f.circles[0]].c,k)}<span class="when">${o?`Fælles tid <b>${span(o)}</b>`:`Ledig <b>${span(fw)}</b>`}</span></span><span class="tick">${I.check}</span></button>`;
+}
+const pIds=p=>(p.host&&p.host!=='os'?[p.host]:[]).concat(p.guests.filter(g=>g.st!=='nej').map(g=>g.id));
+function names(p){return listN(pIds(p).map(id=>F(id)).filter(Boolean).map(f=>esc(f.name)))}
+const stc={ja:'var(--ok)',afventer:'var(--wait)',nej:'var(--no)'};
+function allergyNote(p){
+  const kid=S.kids[p.kid];const al=[];
+  pIds(p).forEach(id=>{const f=F(id);if(f&&f.kort.allergy&&f.kort.allergy!=='Ingen')al.push(`${esc(f.kort.allergy)} (${esc(f.name)})`)});
+  if(kid.allergy&&kid.allergy!=='Ingen')al.push(`${esc(kid.allergy)} (${esc(kid.name)})`);
+  const pets=[];if(p.host!=='os'){const hf=F(p.host);if(hf&&hf.kort.pets!=='Ingen')pets.push(`${esc(hf.kort.pets)} hos ${esc(hf.name)}`)}else if(kid.pets&&kid.pets!=='Ingen')pets.push(`${esc(kid.pets)} hjemme hos jer`);
+  return al.length||pets.length?`<div class="alert">${I.warn}<span>${al.length?'<b>Allergi:</b> '+al.join(', '):''}${al.length&&pets.length?'<br>':''}${pets.length?'<b>Dyr:</b> '+pets.join(', '):''}</span></div>`:'';
+}
+function playCard(p,i){
+  const d=parse(p.d),kid=S.kids[p.kid];
+  const host=p.host==='os'?null:F(p.host);
+  const meSt=p.host==='os'?'ja':p.me;
+  const kind=p.st==='forslag'?'sug':p.host==='os'?'own':p.me==='afventer'?'inv':p.me==='ja'?'in':'open';
+  const kindL={sug:'Fast leg · foreslået igen',own:p.st==='spørger'?'Spørger lige nu':'Din aftale',inv:`Invitation fra ${host?esc(host.parent)+' ('+esc(host.name)+'s forælder)':''}`,in:`${esc(kid.name)} er med`,open:`Åben leg fra ${host?esc(host.name)+'s familie':''}`}[kind];
+  const title=p.st==='spørger'?'Er I frie? Første ja får legen':p.host==='os'?(p.guests.length>1?'Gruppeleg ':'Leg ')+(p.place.startsWith('Hjemme hos')?esc(p.place.charAt(0).toLowerCase()+p.place.slice(1)):'på '+esc(p.place)):p.open&&!p.me?esc(p.place):(host?`Leg hos ${esc(host.name)}`:esc(p.place));
+  const ppl=[`<span class="pp">${av(kid,'xs',meSt?stc[meSt]:null)}${esc(kid.name)}${p.host==='os'?' · vært':''}</span>`];
+  if(host)ppl.push(`<span class="pp">${av(host,'xs',stc.ja)}${esc(host.name)} · vært</span>`);
+  p.guests.forEach(g=>{const f=F(g.id);if(f)ppl.push(`<span class="pp">${av(f,'xs',stc[g.st])}${esc(f.name)}</span>`)});
+  const joined=1*(meSt==='ja')+(host?1:0)+p.guests.filter(g=>g.st==='ja').length;
+  let act='';
+  if(p.st==='forslag')act=`<div class="row"><button class="btn ok sm" data-act="confser" data-id="${p.id}">${I.check} Bekræft og send</button><button class="btn soft sm" data-act="cancel" data-id="${p.id}">Spring over</button></div>`;
+  else if(p.st==='spørger')act=`<div class="row"><span class="small mut pulse" style="font-weight:600">Venter på første ja…</span><button class="btn soft sm" data-act="cancel" data-id="${p.id}">Træk tilbage</button></div>`;
+  else if(p.host!=='os'&&p.me==='afventer')act=`<div class="row"><button class="btn ok sm" data-act="ans" data-id="${p.id}" data-v="ja">${I.check} Ja tak</button><button class="btn soft sm" data-act="ans" data-id="${p.id}" data-v="nej">Kan ikke</button></div>`;
+  else if(p.host!=='os'&&!p.me&&p.open)act=joined<p.max?`<button class="btn sm" data-act="ans" data-id="${p.id}" data-v="ja">${I.plus} Meld ${esc(kid.name)} til</button>`:`<span class="mut small">Fuldt booket</span>`;
+  else if(p.host==='os')act=`<div class="row"><button class="btn soft sm" data-act="cancel" data-id="${p.id}">Aflys</button>${p.open?'':`<button class="btn ghost sm" data-act="mkopen" data-id="${p.id}">${I.users} Åbn for flere</button>`}</div>`;
+  else if(p.me==='ja')act=`<button class="btn soft sm" data-act="ans" data-id="${p.id}" data-v="nej">Meld fra</button>`;
+  const rem=(S.remind.day||S.remind.min)&&(p.host==='os'||p.me==='ja')&&!p.st?`<div class="remind">${I.bell}<span>Påmindelse ${[S.remind.day?'dagen før kl. 19':'',S.remind.min?'30 min før':''].filter(Boolean).join(' og ')}</span><button class="btn soft sm" style="margin-left:auto;min-height:32px" data-act="demorem" data-id="${p.id}">Vis</button></div>`:'';
+  return `<article class="play rise" style="--i:${i||0}"><div class="ph"><div class="date t-${kind}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div><div><div class="kind">${kindL}</div><h3>${title}</h3>${p.series?`<div style="margin-top:4px">${pill('Fast leg hver '+DAYL[d.getDay()],'#8a5cf6',I.repeat)}</div>`:''}</div></div><ul class="meta"><li>${I.clock}<b>${dayName(p.d)}, ${span([p.s,p.e])}</b></li>${p.drop?`<li>${I.car}<span>Aflevering <b>${fmt(p.drop.t)}</b> · ${esc(p.drop.who)}<br>Afhentning <b>${fmt(p.pick.t)}</b> · ${esc(p.pick.who)}</span></li>`:''}</ul>${p.addr?mapBox(p.place,p.addr):`<ul class="meta"><li>${I.pin}${esc(p.place)}</li></ul>`}${p.open?`<div class="openbox"><div class="t"><span>Åben for flere · ${joined} af ${p.max} pladser</span>${p.circles?'<span class="row" style="gap:4px">'+p.circles.map(tagH).join('')+'</span>':''}</div><div class="seats">${[...Array(p.max)].map((_,j)=>`<i class="${j<joined?'f':''}"></i>`).join('')}</div></div>`:''}${allergyNote(p)}${p.note?`<div class="bubble">${esc(p.note)}</div>`:''}<div class="people">${ppl.join('')}</div>${act}${rem}</article>`;
+}
+function pastCard(p){
+  const ids=pIds(p).map(F).filter(Boolean);
+  return `<div class="card rise" style="margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center"><span class="stack">${ids.slice(0,3).map(f=>av(f,'s')).join('')}</span><span><b>${names(p)}</b><br><span class="mut small">${dayName(p.d)} · ${esc(p.place)}</span></span><button class="icb" data-act="rate" data-id="${p.id}" data-v="1" aria-pressed="${p.rating===1}" aria-label="Tommel op">${I.up}</button><button class="icb down" data-act="rate" data-id="${p.id}" data-v="-1" aria-pressed="${p.rating===-1}" aria-label="Tommel ned">${I.down}</button></div>`;
+}
+function aftaler(){
+  const ps=S.plays.filter(p=>p.kid===S.kid&&upcoming(p)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.s-b.s);
+  const inv=ps.filter(p=>p.host!=='os'&&p.me==='afventer');
+  const opn=ps.filter(p=>p.host!=='os'&&!p.me&&p.open);
+  const sug=ps.filter(p=>p.st==='forslag');
+  const up=ps.filter(p=>p.st!=='forslag'&&(p.host==='os'||p.me==='ja'));
+  const pastR=S.past.filter(p=>p.kid===S.kid&&p.rating==null),pastD=S.past.filter(p=>p.kid===S.kid&&p.rating!=null);
+  let i=0,h=`<h1 class="rise">Legeaftaler for ${esc(K().name)}</h1><p class="sub rise">${up.length} kommende · ${inv.length} ${inv.length===1?'invitation':'invitationer'}</p>`;
+  if(pastR.length)h+=`<h2 class="rise">Hvordan gik det?</h2><p class="mut small" style="margin:-4px 0 10px">Jeres svar bruges kun til jeres egne forslag.</p>`+pastR.map(pastCard).join('');
+  if(inv.length)h+=`<h2 class="rise">Invitationer <span class="n">${inv.length}</span></h2>`+inv.map(p=>playCard(p,++i)).join('');
+  if(sug.length)h+=`<h2 class="rise">${I.repeat} Faste lege til bekræftelse</h2>`+sug.map(p=>playCard(p,++i)).join('');
+  if(opn.length)h+=`<h2 class="rise">Åben leg du kan melde til</h2>`+opn.map(p=>playCard(p,++i)).join('');
+  h+=`<h2 class="rise">Kommende</h2>`+(up.length?up.map(p=>playCard(p,++i)).join(''):`<div class="list"><div class="empty">${EMPTYPIC}<b style="color:var(--ink)">Ingen aftaler endnu</b><br><a class="btn sm" style="margin-top:12px" href="#hjem">Find ledige venner</a></div></div>`);
+  if(pastD.length)h+=`<details class="card" style="margin-top:16px"><summary>Tidligere lege <span class="mut small">${pastD.length}</span></summary><div style="margin-top:10px">${pastD.map(pastCard).join('')}</div></details>`;
+  h+=`<div class="legend"><span><span class="dot" style="background:var(--ok)"></span>Ja</span><span><span class="dot" style="background:var(--wait)"></span>Afventer svar</span><span><span class="dot" style="background:var(--no)"></span>Kan ikke</span></div>`;
+  return h;
+}
+function ledig(){
+  const kid=K(),m=S.mine[kid.id],sh=kid.share,anyCal=S.cal.google||S.cal.apple||S.cal.aula;
+  let h=`<h1 class="rise">Hvornår kan ${esc(kid.name)} lege?</h1><p class="sub rise">Venner i de valgte kredse kan se, når ${esc(kid.name)} er ledig.</p>`;
+  h+=`<div class="row rise" style="--i:1;margin-bottom:14px"><button class="btn" data-act="weekfill">${I.plus} Efter skole hele ugen</button>${anyCal?`<button class="btn ghost" data-act="autofill">${I.spark} Udfyld fra kalender</button>`:`<button class="btn ghost" data-act="tab" data-t="familie">Forbind kalender</button>`}</div>`;
+  h+=`<div class="list rise" style="--i:2">`+DK.map(k=>{const w=m[k],evs=evFor(kid.id,k),b=S.plays.filter(p=>p.kid===kid.id&&p.d===k&&!p.st&&(p.host==='os'||p.me==='ja')).length;return `<button class="dl" data-act="editday" data-k="${k}"><span><b>${dayName(k)}</b>${b?` <span class="tag" style="background:var(--pri2);color:var(--pri)">${b} aftale${b>1?'r':''}</span>`:''}</span><span class="v ${w?'free':'mut'}">${w?span(w):'Ikke ledig'}</span>${w||evs.length?track(w,null,null,null,k,evs):''}${evs.length?`<span class="evs">${evs.map(e=>`${esc(e.t)} ${span([e.s,e.e])} · ${e.src}`).join(' · ')}</span>`:''}</button>`}).join('')+`</div>`;
+  h+=`<h2 class="rise" style="--i:3">Hvem kan se ${esc(kid.name)}s ledighed</h2><div class="card rise" style="--i:3"><div class="share">${CK.map(c=>`<button class="chip" data-act="share" data-c="${c}" aria-pressed="${!!sh[c]}"><span class="dot" style="background:${C[c].c}"></span>${C[c].n}</button>`).join('')}</div>`;
+  h+=`<p class="small" style="margin:14px 0 6px;font-weight:600">${ic('eyeOff','vertical-align:-3px')} Skjult for bestemte venner</p>${kid.hidden.length?`<div class="row">${kid.hidden.map(id=>F(id)).filter(Boolean).map(f=>`<button class="chip sm" data-act="unhide" data-id="${f.id}">${esc(f.name)} ✕</button>`).join('')}</div>`:`<p class="mut small" style="margin:0">Ingen. Åbn en ven under Venner for at skjule ${esc(kid.name)}s ledige tid for netop dem.</p>`}</div>`;
+  return h;
+}
+function venner(){
+  const kid=K(),q=(S.q||'').toLowerCase(),fs=myFriends().filter(f=>!q||f.name.toLowerCase().includes(q)||f.tag.toLowerCase().includes(q));
+  const reqs=S.friends.filter(f=>f.kid===kid.id&&f.status==='anmodning'),pend=S.friends.filter(f=>f.kid===kid.id&&f.status==='afventer');
+  let h=`<div class="row rise" style="justify-content:space-between"><h1 style="margin:0">${esc(kid.name)}s vennekreds</h1><button class="btn sm" data-act="addf">${I.plus} Inviter ven</button></div><div class="search rise">${I.search}<input type="search" id="q" placeholder="Søg navn, klasse eller hold" value="${esc(S.q||'')}"></div>`;
+  if(reqs.length)h+=`<h2 class="rise">Venneanmodninger</h2>`+reqs.map(f=>`<div class="card rise" style="margin-bottom:10px"><div class="row" style="gap:12px;flex-wrap:nowrap">${av(f)}<div style="flex:1"><b>${esc(f.parent)} vil gerne forbinde ${esc(f.name)} (${f.age} år) med ${esc(kid.name)}</b><div class="mut small">${esc(f.tag)} · ${C[f.circles[0]].n}</div></div></div><p class="mut small" style="margin:10px 0">Når du godkender, deler I ledig tid og kontaktkort med hinanden.</p><div class="row"><button class="btn ok sm" data-act="approve" data-id="${f.id}">${I.check} Godkend</button><button class="btn soft sm" data-act="reject" data-id="${f.id}">Afvis</button></div></div>`).join('');
+  if(pend.length)h+=`<h2 class="rise">Afventer godkendelse</h2><div class="list rise">`+pend.map(f=>`<div class="fl" style="cursor:default">${av(f)}<span><b>${esc(f.name)}</b> <span class="mut small">${f.age} år</span><div class="steps">${pill('Du har godkendt','#14a66b',I.check)}${pill(`Venter på ${esc(f.parent)}`,'#d98f00')}</div></span><span></span></div>`).join('')+`</div>`;
+  CK.forEach((c,i)=>{const g=fs.filter(f=>f.circles.includes(c));h+=`<h2 class="rise" style="--i:${i+1}"><span class="dot" style="background:${C[c].c};width:12px;height:12px"></span>${C[c].n} <span class="n">${g.length}</span></h2><div class="list rise" style="--i:${i+1}">`;h+=g.length?g.map(f=>{const nx=DK.find(k=>f.avail[k]),hid=kid.hidden.includes(f.id),wish=kid.wish.includes(f.id);return `<button class="fl" data-act="friend" data-id="${f.id}">${av(f,'',null,wish)}<span><b>${esc(f.name)}</b> <span class="mut small">${f.age} år</span><br><span class="mut small">${esc(f.tag)} · ${esc(f.parent)}</span></span><span class="free ${nx===DK[0]?'today':'mut'}">${hid?I.eyeOff:''}${nx?(nx===DK[0]?'Ledig i dag':dayName(nx).split(' ')[0]):''}</span></button>`}).join(''):`<p class="mut small" style="padding:10px 0;margin:0">Ingen endnu.</p>`;h+='</div>'});
+  h+=`<div class="card rise" style="margin-top:18px;display:flex;gap:10px;align-items:flex-start"><span style="color:var(--ok)">${I.shield}</span><span class="small">Venner tilføjes kun via invitation, og begge familier skal godkende. Først derefter deles ledig tid og kontaktkort.</span></div>`;
+  return h;
+}
+function famCardHTML(c){
+  const ps=c.parents.filter(p=>p[0]||p[1]||p[2]);
+  return `<dl class="kv">${ps.map(p=>`<dt>Forælder</dt><dd>${esc(p[0])||'Ikke udfyldt'}</dd><dt>Telefon</dt><dd>${p[1]?`<a href="tel:${esc(p[1].replace(/\s/g,''))}">${esc(p[1])}</a>`:'<span style="opacity:.7">Ikke udfyldt</span>'}</dd>${p[2]?`<dt>E-mail</dt><dd>${esc(p[2])}</dd>`:''}`).join('')}<dt>Adresse</dt><dd>${esc(c.addr)}</dd>${c.note?`<dt>Note</dt><dd>${esc(c.note)}</dd>`:''}</dl>`;
+}
+function kortHTML(k,age){
+  return `<dl class="kv"><dt>Alder</dt><dd>${age} år</dd><dt>Allergier</dt><dd>${esc(k.allergy)}</dd><dt>Dyr i hjemmet</dt><dd>${esc(k.pets)}</dd><dt>Må hentes af</dt><dd>${esc(k.pickup)}</dd>${k.phone?`<dt>Barnets tlf.</dt><dd>${esc(k.phone)}</dd>`:''}${k.note?`<dt>Godt at vide</dt><dd>${esc(k.note)}</dd>`:''}<dt>Transport</dt><dd>${age>=9?'Må gå eller cykle selv':'Afleveres og hentes af en voksen'}</dd></dl>`;
+}
+function familie(){
+  const kid=K(),nf=S.friends.filter(f=>f.status==='ven').length;
+  let h=`<h1 class="rise">Familie og indstillinger</h1><p class="sub rise">Barnekort, kontaktkort, ønskeliste og kalendere.</p>`;
+  h+=`<h2 class="rise" style="--i:1">Barnekort for ${esc(kid.name)}</h2><div class="idcard blue rise" style="--i:1"><div class="row" style="gap:12px;margin-bottom:12px;position:relative;z-index:1;flex-wrap:nowrap">${av(kid,'l')}<div style="flex:1"><h3 style="font-size:24px">${esc(kid.name)}</h3><span style="opacity:.85;font-weight:600;font-size:14px">Deles med forældre, når I har en aftale</span></div><button class="btn sm" data-act="editkort">${I.edit} Ret</button></div><div style="position:relative;z-index:1">${kortHTML(kid,kid.age)}</div></div>`;
+  h+=`<h2 class="rise" style="--i:2">Vores kontaktkort</h2><div class="idcard rise" style="--i:2"><div class="row" style="justify-content:space-between;margin-bottom:10px;position:relative;z-index:1"><span style="font-weight:600;font-size:14px">${ic('shield','vertical-align:-3px')} Delt med ${nf} godkendte familier</span><button class="btn sm" data-act="editfam">${I.edit} Ret</button></div><div style="position:relative;z-index:1">${famCardHTML(S.fam)}</div></div>`;
+  const wl=kid.wish.map(F).filter(Boolean),rest=myFriends().filter(f=>!kid.wish.includes(f.id));
+  h+=`<h2 class="rise" style="--i:3">${ic('star','color:var(--sun-deep)')} ${esc(kid.name)}s ønskeliste</h2><div class="card rise" style="--i:3"><p class="mut small" style="margin:0 0 10px">Hvem vil ${esc(kid.name)} gerne lege med? Ønskerne vægter højt i forslagene og ses kun af jer.</p>${wl.length?`<div class="row" style="margin-bottom:12px">${wl.map(f=>`<button class="pp" style="border:0" data-act="wish" data-id="${f.id}">${av(f,'xs')}${esc(f.name)} ✕</button>`).join('')}</div>`:''}<div class="chips">${rest.map(f=>`<button class="chip sm" data-act="wish" data-id="${f.id}">${I.plus} ${esc(f.name)}</button>`).join('')}</div></div>`;
+  const cals=[['google','Google Kalender','G','#4285f4'],['apple','Apple Kalender','A','#3a3a4a'],['aula','Aula','Au','#6c3fc4']];
+  h+=`<h2 class="rise" style="--i:4">Kalendere</h2><div class="list rise" style="--i:4">${cals.map(c=>`<div class="cal"><span class="lg" style="background:${c[3]}">${c[2]}</span><span><b>${c[1]}</b><br><span class="mut small">${S.cal[c[0]]?'Forbundet · optaget tid trækkes fra':'Henter aftaler og lukkedage'}</span></span>${S.cal[c[0]]?`<button class="btn soft sm" data-act="calx" data-c="${c[0]}">Afbryd</button>`:`<button class="btn sm" data-act="calc" data-c="${c[0]}">Forbind</button>`}</div>`).join('')}</div><p class="hint">Simuleret i prototypen. Ingen rigtig kalender bliver læst.</p>`;
+  h+=`<h2 class="rise" style="--i:5">${I.bell} Påmindelser</h2><div class="card rise" style="--i:5"><button class="sw" data-act="rem" data-r="day" aria-pressed="${S.remind.day}"><span><b>Dagen før kl. 19</b><br><span class="mut small">Hvem, hvor og hvem der henter</span></span><span class="k"></span></button><button class="sw" data-act="rem" data-r="min" aria-pressed="${S.remind.min}"><span><b>30 minutter før</b><br><span class="mut small">Med adresse og kort</span></span><span class="k"></span></button><button class="btn soft sm" style="margin-top:10px" data-act="demorem">Vis eksempel</button></div>`;
+  const bal=myFriends().filter(f=>f.host.us+f.host.them>0).sort((a,b)=>(b.host.us-b.host.them)-(a.host.us-a.host.them));
+  h+=`<details class="card rise" style="--i:6;margin-top:24px"><summary>Værtsbalance <span class="mut small">Kun synlig for jer</span></summary><p class="mut small" style="margin:8px 0 4px">Hvem har været vært hvor mange gange. <span style="color:var(--loud)">●</span> jer <span style="color:var(--blue)">●</span> dem</p>${bal.map(f=>`<div class="bal">${av(f,'s')}<span><b class="small">${esc(f.name)}</b><span class="balbar"><i style="width:${f.host.us/(f.host.us+f.host.them)*100}%;background:var(--loud)"></i><i style="flex:1;background:var(--blue)"></i></span></span><span class="small mut" style="white-space:nowrap">${f.host.us} : ${f.host.them}</span></div>`).join('')}</details>`;
+  h+=`<p class="note">Prototype med eksempeldata. Ændringer gemmes kun i denne browser.<br><button class="btn soft sm" style="margin-top:10px" data-act="reset">Nulstil demo</button></p>`;
+  return h;
+}
+function renderCTA(){
+  const el=$('cta');
+  if(S.tab!=='hjem'||!S.picked.length){el.innerHTML='';return}
+  const fs=S.picked.map(F).filter(Boolean);
+  const had=!!el.firstChild;
+  el.innerHTML=`<div class="cta"${had?' style="animation:none"':''}><div class="stack">${fs.slice(0,4).map(f=>av(f,'s')).join('')}</div><span class="small" style="font-weight:600;color:var(--bg)">${fs.length===1?esc(fs[0].name):fs.length+' venner · gruppeleg'}</span><button class="btn" data-act="book">Book leg</button></div>`;
+}
+let lastView='';
+function render(keep){
+  renderHead();
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===S.tab?'page':'false'));
+  const inv=S.plays.filter(p=>p.kid===S.kid&&upcoming(p)&&((p.host!=='os'&&p.me==='afventer')||p.st==='forslag')).length+S.past.filter(p=>p.kid===S.kid&&p.rating==null).length;
+  const na=document.querySelector('nav a[data-t=aftaler]');na.querySelector('.badge')?.remove();if(inv)na.insertAdjacentHTML('beforeend',`<span class="badge">${inv}</span>`);
+  const rq=S.friends.filter(f=>f.kid===S.kid&&f.status==='anmodning').length;const nv=document.querySelector('nav a[data-t=venner]');nv.querySelector('.badge')?.remove();if(rq)nv.insertAdjacentHTML('beforeend',`<span class="badge">${rq}</span>`);
+  const view=[S.tab,S.kid,S.tab==='hjem'?S.sel:'',S.tab==='hjem'?S.filter+S.age:''].join('|');
+  const m=$('main'),y=m.scrollTop,same=view===lastView;m.classList.toggle('anim',!same&&!keep);lastView=view;
+  m.innerHTML=({hjem:home,ledig,aftaler,venner,familie}[S.tab])();
+  if(same||keep)m.scrollTop=y;
+  renderCTA();
+  const q=$('q');if(q)q.addEventListener('input',()=>{S.q=q.value;const pos=q.selectionStart;render(true);const n=$('q');n.focus();n.setSelectionRange(pos,pos)});
+}
+const TABS=['hjem','ledig','aftaler','venner','familie'];
+function go(t){S.tab=t;S.picked=t==='hjem'?S.picked:[];if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);$('main').scrollTop=0;render();save()}
+
+function openSheet(html,mount){const s=$('sheet');s.innerHTML='<div class="grab"></div>'+html;s.classList.add('on');$('scrim').classList.add('on');s.scrollTop=0;if(mount)mount(s)}
+function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
+const hours=(a,b,sel)=>{let o='';for(let h=a;h<=b;h+=.5)o+=`<option value="${h}"${h===sel?' selected':''}>${fmt(h)}</option>`;return o};
+const swBtn=(id,t,s,on)=>`<button class="sw" id="${id}" aria-pressed="${!!on}"><span><b>${t}</b>${s?`<br><span class="mut small">${s}</span>`:''}</span><span class="k"></span></button>`;
+const flip=b=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);return v};
+
+function editDay(k){
+  const kid=K(),evs=evFor(kid.id,k),w=S.mine[kid.id][k]||freeWin(kid.id,k)||(isWe(k)?[10,16]:[14,17]);
+  const pre=isWe(k)?[['Formiddag',[9,12]],['Eftermiddag',[13,17]],['Hele dagen',[9,18]]]:[['Efter skole',[14,17]],['Lang eftermiddag',[13,18]],['Sen eftermiddag',[15.5,18]]];
+  openSheet(`<div class="row" style="gap:12px">${av(kid,'l')}<div><h2 style="margin:0">${esc(kid.name)} ${dayLow(k).replace(/^på /,'')}</h2><span class="mut small">${dayName(k)}</span></div></div>${evs.length?`<div class="warn">${evs.map(e=>`<b>${esc(e.t)}</b> ${span([e.s,e.e])} (${e.src})`).join('<br>')}</div>`:''}<label class="l">Hurtigvalg</label><div class="row">${pre.map(p=>`<button class="chip" data-pre="${p[1]}">${p[0]} <span class="n">${span(p[1])}</span></button>`).join('')}</div><div class="two"><div><label class="l" for="ef">Fra</label><select id="ef">${hours(8,20,w[0])}</select></div><div><label class="l" for="et">Til</label><select id="et">${hours(8,20,w[1])}</select></div></div>${swBtn('rep','Gentag hver '+DAYL[parse(k).getDay()],'De næste to uger')}<div style="display:grid;gap:8px;margin-top:18px"><button class="btn wide" id="esave">${I.check} Meld ${esc(kid.name)} ledig</button>${S.mine[kid.id][k]?`<button class="btn soft wide" id="eclear">Ikke ledig alligevel</button>`:''}</div>`,s=>{
+    s.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const v=b.dataset.pre.split(',').map(Number);$('ef').value=v[0];$('et').value=v[1];s.querySelectorAll('[data-pre]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $('rep').onclick=e=>flip(e.currentTarget);
+    $('esave').onclick=()=>{let a=+$('ef').value,b=+$('et').value;if(b<=a){toast('Sluttid skal være efter starttid');return}
+      const days=$('rep').getAttribute('aria-pressed')==='true'?DK.filter(x=>parse(x).getDay()===parse(k).getDay()&&x>=k):[k];
+      days.forEach(x=>S.mine[kid.id][x]=[a,b]);closeSheet();render(true);save();toast(`${kid.name} er meldt ledig ${span([a,b])}${days.length>1?' ('+days.length+' dage)':''}`)};
+    const c=$('eclear');if(c)c.onclick=()=>{delete S.mine[kid.id][k];closeSheet();render(true);save();toast(`${kid.name} er ikke længere ledig`)};
+  });
+}
+function book(){
+  const k=S.sel,kid=K(),my=S.mine[kid.id][k],L0=lenFor(kid.age);
+  let sel=[...S.picked];
+  const cand=myFriends().filter(f=>f.avail[k]);
+  const common=()=>sel.map(F).reduce((w,f)=>w&&ov(w,f.avail[k]),my||(sel.length?F(sel[0]).avail[k]:null));
+  const deflt=()=>{const c=common()||my||[14,16];return [c[0],Math.min(c[1],c[0]+L0)]};
+  const c0=deflt();
+  const st={place:'os',park:0,other:'',open:false,repeat:false,max:Math.max(4,sel.length+2),circles:[...new Set(sel.flatMap(id=>F(id).circles))]};
+  const n=()=>listN(sel.map(id=>F(id).name));
+  const minAge=()=>Math.min(kid.age,...sel.map(id=>F(id).age));
+  const whoOpts=cur=>{const o=['Vi står for det','Hver familie selv'];sel.slice(0,3).forEach(id=>o.push(`${F(id).name}s forælder`));if(minAge()>=9)o.push('Børnene går eller cykler selv');return o.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')};
+  const placeInfo=()=>{if(st.place==='os')return ['Hjemme hos os',S.fam.addr];if(st.place==='dem'){const f=F(sel[0]);return f?[`Hjemme hos ${f.name}`,f.card.addr]:['Hjemme hos en ven','']}if(st.place==='park')return PARKS[st.park];return [st.other||'Andet sted',st.other]};
+  openSheet(`<h2>Ny legeaftale</h2><p class="mut small" style="margin:-6px 0 0;font-weight:600">${dayName(k)} · ${esc(kid.name)}${my?' er ledig '+span(my):''}</p><div id="bstack" style="margin-top:14px"></div><label class="l">Hvem skal lege?</label><div class="row" id="bk"></div><div id="bw"></div><div class="two"><div><label class="l" for="bf">Fra</label><select id="bf">${hours(8,20,c0[0])}</select></div><div><label class="l" for="bt">Til</label><select id="bt">${hours(8,20,c0[1])}</select></div></div><div class="hint">Anbefalet længde for ${kid.age}-årige: ${String(L0).replace('.',',')} timer</div><label class="l">Hvor?</label><div class="row" id="bp"></div><div id="bpx"></div><div id="bmap"></div><label class="l">Aflevering og afhentning</label><div class="two"><select id="bdw" aria-label="Hvem afleverer">${whoOpts('Hver familie selv')}</select><select id="bdt" aria-label="Afleveringstid">${hours(8,20,c0[0])}</select></div><div class="two" style="margin-top:8px"><select id="bpw" aria-label="Hvem henter">${whoOpts('Hver familie selv')}</select><select id="bpt" aria-label="Afhentningstid">${hours(8,20,c0[1])}</select></div><div class="hint" id="bage"></div>${swBtn('brep','Gentag hver '+DAYL[parse(k).getDay()],'Foreslås automatisk igen hver uge')}${swBtn('bo','Åben for flere','Andre ledige venner i kredsen kan melde sig til')}<div id="bob" style="display:none"><label class="l">Hvem må se den åbne leg?</label><div class="row" id="boc"></div><label class="l">Højst antal børn (inkl. ${esc(kid.name)})</label><div class="step"><button id="bm" aria-label="Færre">−</button><b id="bmx"></b><button id="bpl" aria-label="Flere">+</button></div></div><label class="l" for="bn">Besked til forældrene</label><textarea id="bn"></textarea><button class="btn wide" id="bs" style="margin-top:18px;min-height:52px;font-size:17px">Send invitation</button>`,s=>{
+    const drawMap=()=>{const [nm,ad]=placeInfo();$('bmap').innerHTML=ad?mapBox(nm,ad):''};
+    const drawPlace=()=>{
+      const f=F(sel[0]);
+      $('bp').innerHTML=[['os','Hjemme hos os'],['dem',f?`Hos ${esc(f.name)}`:'Hos en ven'],['park','Legeplads'],['andet','Andet']].map(p=>`<button class="chip" data-p="${p[0]}" aria-pressed="${p[0]===st.place}">${p[1]}</button>`).join('');
+      $('bpx').innerHTML=st.place==='park'?`<select id="bpk" style="margin-top:8px" aria-label="Vælg legeplads">${PARKS.map((p,i)=>`<option value="${i}"${i===st.park?' selected':''}>${p[0]}</option>`).join('')}</select>`:st.place==='andet'?`<input type="text" id="bpo" placeholder="Fx svømmehallen, Søndergade 3" style="margin-top:8px" value="${esc(st.other)}">`:'';
+      const pk=$('bpk');if(pk)pk.onchange=()=>{st.park=+pk.value;drawMap()};
+      const po=$('bpo');if(po)po.oninput=()=>{st.other=po.value.trim();drawMap()};
+      drawMap();
+    };
+    const draw=()=>{
+      $('bstack').innerHTML=sel.length?`<div class="row" style="gap:10px"><span class="stack" style="--ring:var(--card)">${[kid].concat(sel.map(F)).slice(0,6).map(f=>av(f)).join('')}</span><span class="small" style="font-weight:600">${sel.length+1} børn${sel.length>1?' · gruppeleg':''}</span></div>`:'';
+      $('bk').innerHTML=cand.map(f=>`<button class="chip" data-f="${f.id}" aria-pressed="${sel.includes(f.id)}">${esc(f.name)} <span class="n">${f.age} år · ${span(f.avail[k])}</span></button>`).join('')||'<span class="mut small">Ingen ledige denne dag</span>';
+      const cw=common();
+      $('bw').innerHTML=sel.length&&!cw?`<div class="warn">Der er ikke en fælles time for alle. Vælg en tid, og lad forældrene svare.</div>`:sel.length>1?`<div class="hint">Fælles tid for alle: ${span(cw)}</div>`:'';
+      $('boc').innerHTML=CK.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${st.circles.includes(c)}"><span class="dot" style="background:${C[c].c}"></span>${C[c].s||C[c].n}</button>`).join('');
+      $('bmx').textContent=st.max;
+      const dw=$('bdw').value,pw=$('bpw').value;$('bdw').innerHTML=whoOpts(dw);$('bpw').innerHTML=whoOpts(pw);
+      $('bage').textContent=minAge()>=9?'Alle er 9 år eller ældre, så de må gerne gå eller cykle selv.':'Børn under 9 år afleveres og hentes af en voksen. Se på barnekortet, hvem der må hente.';
+      if(!$('bn').dataset.edited)$('bn').value=sel.length?`Hej! Har ${listN(sel.map(id=>F(id).name))} lyst til at lege med ${kid.name} ${dayLow(k)}?`:'';
+      $('bs').textContent=sel.length?`Send invitation til ${sel.length===1?F(sel[0]).name+'s forælder':sel.length+' familier'}`:'Vælg mindst én ven';
+      $('bs').disabled=!sel.length;
+      drawPlace();
+    };
+    const syncTimes=()=>{$('bdt').value=$('bf').value;$('bpt').value=$('bt').value};
+    $('bf').onchange=syncTimes;$('bt').onchange=syncTimes;
+    s.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.f){const id=b.dataset.f;sel=sel.includes(id)?sel.filter(x=>x!==id):sel.concat(id);const d=deflt();$('bf').value=d[0];$('bt').value=d[1];syncTimes();st.max=Math.max(st.max,sel.length+1);draw()}
+      else if(b.dataset.p){st.place=b.dataset.p;drawPlace()}
+      else if(b.dataset.c){const c=b.dataset.c;st.circles=st.circles.includes(c)?st.circles.filter(x=>x!==c):st.circles.concat(c);draw()}
+      else if(b.id==='bo'){st.open=flip(b);$('bob').style.display=st.open?'':'none'}
+      else if(b.id==='brep'){st.repeat=flip(b)}
+      else if(b.id==='bm'){st.max=Math.max(sel.length+1,2,st.max-1);$('bmx').textContent=st.max}
+      else if(b.id==='bpl'){st.max=Math.min(12,st.max+1);$('bmx').textContent=st.max}
+      else if(b.id==='bs'){
+        const a=+$('bf').value,z=+$('bt').value;if(z<=a){toast('Sluttid skal være efter starttid');return}
+        const [place,addr]=placeInfo();
+        const base={kid:kid.id,s:a,e:z,host:'os',place,addr,drop:{who:$('bdw').value,t:+$('bdt').value},pick:{who:$('bpw').value,t:+$('bpt').value},note:$('bn').value.trim(),open:st.open,max:st.max,circles:st.open?st.circles:null};
+        const sid=st.repeat?'s'+Date.now():null,pid='p'+Date.now();
+        S.plays.push({...base,id:pid,d:k,series:sid,guests:sel.map(id=>({id,st:'afventer'}))});
+        if(sid)DK.filter(x=>x>k&&parse(x).getDay()===parse(k).getDay()).forEach((x,i)=>S.plays.push({...base,note:'',id:pid+'r'+i,d:x,series:sid,st:'forslag',guests:sel.map(id=>({id,st:'afventer'}))}));
+        if(st.place==='os')sel.forEach(id=>F(id).host.us++);else if(st.place==='dem'&&sel[0])F(sel[0]).host.them++;
+        if(!my)S.mine[kid.id][k]=[a,z];
+        S.picked=[];closeSheet();go('aftaler');confetti();toast(`Invitation sendt til ${n()}${sid?' · fast leg oprettet':''}`);simulate(pid);
+      }
+    });
+    $('bn').addEventListener('input',e=>e.target.dataset.edited=1);
+    draw();
+  });
+}
+function simulate(pid){
+  const p=S.plays.find(x=>x.id===pid);if(!p)return;
+  p.guests.forEach((g,i)=>setTimeout(()=>{
+    const q=S.plays.find(x=>x.id===pid);if(!q)return;const gg=q.guests.find(x=>x.id===g.id);if(!gg||gg.st!=='afventer')return;
+    gg.st=Math.random()<.85?'ja':'nej';save();if(S.tab==='aftaler'||S.tab==='hjem')render(true);
+    const f=F(g.id);toast(`${f.parent} (${f.name}s forælder) har svaret ${gg.st==='ja'?'ja':'nej tak'}`);
+  },2200+i*1800));
+}
+function askAll(){
+  const k=S.sel,kid=K(),my=S.mine[kid.id][k]||(isWe(k)?[10,16]:[14,17]);
+  const st={circles:S.filter==='alle'?CK.slice():[S.filter],age:S.age};
+  const who=()=>myFriends().filter(f=>f.avail[k]&&ov(my,f.avail[k])&&f.circles.some(c=>st.circles.includes(c))&&(st.age==='alle'||Math.abs(f.age-kid.age)<=+st.age));
+  openSheet(`<h2>Er I frie ${dayLow(k)}?</h2><p class="mut small" style="margin:-6px 0 0;font-weight:600">Vi spørger alle ledige på én gang. Den første familie der siger ja, får legen, og de andre får automatisk besked.</p><label class="l">Hvilke kredse?</label><div class="row" id="ac"></div><label class="l">Alder</label><div class="row" id="aa"></div><div class="two"><div><label class="l" for="af">Fra</label><select id="af">${hours(8,20,my[0])}</select></div><div><label class="l" for="at">Til</label><select id="at">${hours(8,20,Math.min(my[1],my[0]+lenFor(kid.age)))}</select></div></div><div class="card" style="margin-top:16px;box-shadow:none;background:var(--surf)" id="aw"></div><button class="btn wide" id="as" style="margin-top:18px;min-height:52px;font-size:17px">${I.bolt} Spørg nu</button>`,s=>{
+    const draw=()=>{
+      $('ac').innerHTML=CK.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${st.circles.includes(c)}"><span class="dot" style="background:${C[c].c}"></span>${C[c].s||C[c].n}</button>`).join('');
+      $('aa').innerHTML=[['alle','Alle aldre'],['1','±1 år'],['0',`Kun ${kid.age} år`]].map(a=>`<button class="chip sm" data-a="${a[0]}" aria-pressed="${st.age===a[0]}">${a[1]}</button>`).join('');
+      const w=who();$('aw').innerHTML=w.length?`<div class="row" style="gap:10px;flex-wrap:nowrap"><span class="stack" style="--ring:var(--surf)">${w.slice(0,6).map(f=>av(f,'s')).join('')}</span><span class="small"><b>Sendes til ${w.length} ${w.length===1?'familie':'familier'}</b><br>${listN(w.map(f=>esc(f.name)))}</span></div>`:`<span class="mut small">Ingen ledige matcher. Prøv flere kredse eller alle aldre.</span>`;
+      $('as').disabled=!w.length;
+    };
+    s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.c){const c=b.dataset.c;st.circles=st.circles.includes(c)?st.circles.filter(x=>x!==c):st.circles.concat(c);draw()}
+      else if(b.dataset.a){st.age=b.dataset.a;draw()}
+      else if(b.id==='as'){const w=who(),a=+$('af').value,z=+$('at').value;if(z<=a){toast('Sluttid skal være efter starttid');return}
+        const pid='q'+Date.now();S.plays.push({id:pid,kid:kid.id,d:k,s:a,e:z,host:'os',st:'spørger',guests:w.map(f=>({id:f.id,st:'afventer'})),place:'Hjemme hos os',addr:S.fam.addr,drop:{who:'Hver familie selv',t:a},pick:{who:'Hver familie selv',t:z},note:`Er ${kid.name}s venner frie ${dayLow(k)} ${span([a,z])}? Første ja får legen.`,open:false,max:2});
+        if(!S.mine[kid.id][k])S.mine[kid.id][k]=[a,z];
+        closeSheet();go('aftaler');toast(`Spørger ${w.length} familier…`);
+        setTimeout(()=>{const p=S.plays.find(x=>x.id===pid);if(!p||p.st!=='spørger')return;const win=p.guests[Math.floor(Math.random()*p.guests.length)];p.guests=[{id:win.id,st:'ja'}];delete p.st;p.note='';const f=F(win.id);f.host.us++;save();render(true);confetti();toast(`${f.name} sagde ja først! Legen er booket.`);notify(`${f.name} kommer og leger`,`${f.parent} sagde ja først. De andre familier har fået besked.`)},3200);
+      }});
+    draw();
+  });
+}
+function friendSheet(id){
+  const f=F(id),kid=K(),hid=kid.hidden.includes(f.id),wish=kid.wish.includes(f.id);
+  const nx=DK.filter(k=>f.avail[k]).slice(0,4);
+  const tot=f.host.us+f.host.them,gap=f.age-kid.age;
+  openSheet(`<div class="row" style="gap:14px;flex-wrap:nowrap">${av(f,'l',null,wish)}<div><h2 style="margin:0">${esc(f.name)}, ${f.age} år</h2><span class="mut small" style="font-weight:600">${esc(f.tag)} · ${gap===0?'samme alder som '+esc(kid.name):gap>0?gap+' år ældre end '+esc(kid.name):(-gap)+' år yngre end '+esc(kid.name)}</span></div></div>
+  <label class="l">Næste ledige dage</label><div>${nx.length?nx.map(k=>{const o=ov(S.mine[S.kid][k],f.avail[k]);return `<button class="dl" data-k="${k}"><span><b>${dayName(k)}</b><br><span class="mut small">${esc(f.name)} ${span(f.avail[k])}${o?' · fælles '+span(o):''}</span></span><span class="btn sm ${o?'':'soft'}">Book</span></button>`}).join(''):'<p class="mut small">Ikke meldt ledig de næste to uger.</p>'}</div>
+  <h2 style="font-size:20px;margin-top:22px">Kontaktkort</h2><div class="idcard blue"><div style="position:relative;z-index:1">${famCardHTML(f.card)}<div class="row" style="margin-top:12px"><button class="btn sm" id="fcopy">${I.copy} Kopiér</button><a class="btn sm" href="${mapLink(f.card.addr)}" target="_blank" rel="noopener">${I.pin} Kort</a></div></div></div><p class="hint">${ic('shield','width:14px;height:14px;vertical-align:-2px')} Delt automatisk, da begge familier godkendte venskabet. Eksempeldata.</p>
+  <h2 style="font-size:20px;margin-top:22px">Barnekort</h2><div class="card" style="box-shadow:none;background:var(--surf)">${kortHTML(f.kort,f.age)}</div>
+  <label class="l">Kredse</label><div class="share" id="fc">${CK.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${f.circles.includes(c)}"><span class="dot" style="background:${C[c].c}"></span>${C[c].n}</button>`).join('')}</div>
+  ${swBtn('fwish',`På ${esc(kid.name)}s ønskeliste`,'Vægter højt i forslagene',wish)}${swBtn('fhide',`Skjul ${esc(kid.name)}s ledige tid for ${esc(f.name)}`,'De kan stadig invitere jer, men ser ikke hvornår I er ledige',hid)}
+  ${tot?`<label class="l">Værtsbalance <span class="mut" style="font-weight:600">· kun synlig for jer</span></label><div class="balbar" style="height:10px"><i style="width:${f.host.us/tot*100}%;background:var(--loud)"></i><i style="flex:1;background:var(--blue)"></i></div><div class="hint">I har været vært ${f.host.us} ${f.host.us===1?'gang':'gange'}, ${esc(f.name)}s familie ${f.host.them} ${f.host.them===1?'gang':'gange'}.</div>`:''}
+  <button class="btn soft wide" id="frm" style="margin-top:18px">Fjern fra vennekreds</button>`,s=>{
+    s.querySelectorAll('#fc .chip').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(f.circles.includes(c)){if(f.circles.length===1){toast('En ven skal være i mindst én kreds');return}f.circles=f.circles.filter(x=>x!==c)}else f.circles.push(c);b.setAttribute('aria-pressed',f.circles.includes(c));render(true);save()});
+    s.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{S.sel=b.dataset.k;S.picked=[f.id];closeSheet();go('hjem');setTimeout(book,300)});
+    $('fwish').onclick=e=>{const v=flip(e.currentTarget);kid.wish=v?kid.wish.concat(f.id):kid.wish.filter(x=>x!==f.id);render(true);save()};
+    $('fhide').onclick=e=>{const v=flip(e.currentTarget);kid.hidden=v?kid.hidden.concat(f.id):kid.hidden.filter(x=>x!==f.id);render(true);save();toast(v?`${f.name} kan ikke længere se ${kid.name}s ledige tid`:`${f.name} kan igen se ${kid.name}s ledige tid`)};
+    $('fcopy').onclick=()=>{const c=f.card,t=c.parents.map(p=>`${p[0]}: ${p[1]}, ${p[2]}`).join('\n')+'\n'+c.addr;try{navigator.clipboard.writeText(t).then(()=>toast('Kontaktkort kopieret'),()=>toast('Kunne ikke kopiere'))}catch(e){toast('Kunne ikke kopiere')}};
+    $('frm').onclick=()=>{S.friends=S.friends.filter(x=>x.id!==f.id);closeSheet();render(true);save();toast(`${f.name} er fjernet`)};
+  });
+}
+function addFriend(){
+  const nc=[],kid=K();
+  openSheet(`<h2>Inviter en ven</h2><div class="card" style="box-shadow:none;background:var(--surf);display:flex;gap:10px"><span style="color:var(--ok)">${I.shield}</span><span class="small">Den anden forælder får en invitation og skal godkende. Først når begge har godkendt, deler I ledig tid og kontaktkort.</span></div><label class="l" for="an">Barnets navn</label><input type="text" id="an" placeholder="Fx Marie"><div class="two"><div><label class="l" for="aa">Alder</label><select id="aa">${[3,4,5,6,7,8,9,10,11,12].map(a=>`<option${a===kid.age?' selected':''}>${a}</option>`).join('')}</select></div><div><label class="l" for="ap">Forælder</label><input type="text" id="ap" placeholder="Fx Karen"></div></div><label class="l" for="ak">Forælderens telefon eller e-mail</label><input type="text" id="ak" placeholder="Invitationen sendes hertil"><label class="l" for="at2">Hvor kender de hinanden fra?</label><input type="text" id="at2" placeholder="Fx 1.B, håndbold, nabo"><label class="l">Kreds</label><div class="share" id="ac">${CK.map(c=>`<button class="chip" data-c="${c}" aria-pressed="false"><span class="dot" style="background:${C[c].c}"></span>${C[c].n}</button>`).join('')}</div><button class="btn wide" id="asave" style="margin-top:18px">Send invitation</button><p class="hint">I prototypen godkender den anden forælder efter et par sekunder.</p>`,s=>{
+    s.querySelectorAll('#ac .chip').forEach(b=>b.onclick=()=>{const c=b.dataset.c,i=nc.indexOf(c);i<0?nc.push(c):nc.splice(i,1);b.setAttribute('aria-pressed',nc.includes(c))});
+    $('asave').onclick=()=>{const nm=$('an').value.trim(),par=$('ap').value.trim()||'Forælderen';if(!nm){toast('Skriv barnets navn');return}if(!nc.length){toast('Vælg mindst én kreds');return}
+      const id='f'+Date.now();const f=mkFriend([id,nm,+$('aa').value,par,kid.id,nc.slice(),$('at2').value.trim()||C[nc[0]].n,99,'afventer']);f.host={us:0,them:0};S.friends.push(f);closeSheet();render(true);save();toast(`Invitation sendt til ${par}`);
+      setTimeout(()=>{const g=F(id);if(!g||g.status!=='afventer')return;g.status='ven';save();render(true);confetti();notify(`${par} har godkendt`,`${nm} og ${kid.name} er nu venner. I har udvekslet kontaktkort.`)},3800)};
+  });
+}
+function editKort(){
+  const k=K();
+  openSheet(`<h2>Barnekort for ${esc(k.name)}</h2><div class="two"><div><label class="l" for="kn">Navn</label><input type="text" id="kn" value="${esc(k.name)}"></div><div><label class="l" for="ka">Alder</label><select id="ka">${[2,3,4,5,6,7,8,9,10,11,12,13].map(a=>`<option${a===k.age?' selected':''}>${a}</option>`).join('')}</select></div></div><label class="l" for="kal">Allergier</label><input type="text" id="kal" value="${esc(k.allergy)}"><label class="l" for="kp">Dyr i hjemmet</label><input type="text" id="kp" value="${esc(k.pets)}"><label class="l" for="kh">Må hentes af</label><input type="text" id="kh" value="${esc(k.pickup)}"><label class="l" for="kt">Barnets telefon (valgfrit)</label><input type="tel" id="kt" value="${esc(k.phone)}"><label class="l" for="kno">Godt at vide</label><textarea id="kno">${esc(k.note)}</textarea><div class="hint">Alderen bruges til filtre, forslag, anbefalet længde på legen og om barnet må gå selv.</div><button class="btn wide" id="ksave" style="margin-top:18px">${I.check} Gem barnekort</button>`,()=>{
+    $('ksave').onclick=()=>{k.name=$('kn').value.trim()||k.name;k.age=+$('ka').value;k.allergy=$('kal').value.trim()||'Ingen';k.pets=$('kp').value.trim()||'Ingen';k.pickup=$('kh').value.trim();k.phone=$('kt').value.trim();k.note=$('kno').value.trim();closeSheet();render(true);save();toast('Barnekort gemt')};
+  });
+}
+function editFam(){
+  const c=S.fam;
+  const pf=i=>`<label class="l">Forælder ${i+1}</label><input type="text" id="fn${i}" placeholder="Navn" value="${esc(c.parents[i][0])}"><div class="two" style="margin-top:8px"><input type="tel" id="ft${i}" placeholder="Telefon" value="${esc(c.parents[i][1])}"><input type="email" id="fe${i}" placeholder="E-mail" value="${esc(c.parents[i][2])}"></div>`;
+  openSheet(`<h2>Vores kontaktkort</h2><p class="mut small" style="margin:-6px 0 0">Deles automatisk med familier, I har godkendt som venner. I retter kun jeres eget kort.</p>${pf(0)}${pf(1)}<label class="l" for="fad">Adresse</label><input type="text" id="fad" value="${esc(c.addr)}"><label class="l" for="fno">Note til andre forældre</label><input type="text" id="fno" value="${esc(c.note)}"><button class="btn wide" id="fsave" style="margin-top:18px">${I.check} Gem og del</button>`,()=>{
+    $('fsave').onclick=()=>{c.parents=[0,1].map(i=>[$('fn'+i).value.trim(),$('ft'+i).value.trim(),$('fe'+i).value.trim()]);c.addr=$('fad').value.trim()||c.addr;c.note=$('fno').value.trim();closeSheet();render(true);save();toast('Kontaktkort opdateret hos alle venner')};
+  });
+}
+function calConnect(src){
+  const nm={google:'Google Kalender',apple:'Apple Kalender',aula:'Aula'}[src];
+  openSheet(`<div style="text-align:center;padding:30px 0"><span class="spin" style="width:34px;height:34px;color:var(--pri)"></span><h2 style="justify-content:center;margin-top:16px">Forbinder ${nm}…</h2><p class="mut small">Simuleret i prototypen</p></div>`);
+  setTimeout(()=>{
+    S.cal[src]=true;save();
+    const evs=calEvents().filter(e=>e.src===nm.split(' ')[0]);
+    const fill=[];KIDS().forEach(k=>DK.forEach(d=>{if(!S.mine[k.id][d]&&!isWe(d)){const w=freeWin(k.id,d);if(w)fill.push([k.id,d,w])}}));
+    openSheet(`<h2>${ic('check','color:var(--ok);width:24px;height:24px')} ${nm} er forbundet</h2><p class="mut small" style="margin:-6px 0 12px">Vi fandt ${evs.length} ${evs.length===1?'aftale':'aftaler'}, der påvirker legetiden.</p><div class="list" style="box-shadow:none;background:var(--surf)">${evs.map(e=>`<div class="dl" style="cursor:default"><span><b>${esc(e.t)}</b><br><span class="mut small">${esc(S.kids[e.kid].name)} · ${dayName(e.d)}</span></span><span class="v">${span([e.s,e.e])}</span></div>`).join('')}</div><p class="small" style="margin:16px 0 6px"><b>${fill.length} hverdage</b> uden ledig tid kan udfyldes automatisk ud fra kalenderen. Aftaler, der overlapper eksisterende ledig tid, trækkes fra.</p><button class="btn wide" id="cfill">${I.spark} Udfyld ledig tid automatisk</button><button class="btn soft wide" style="margin-top:8px" id="cno">Ikke nu</button>`,()=>{
+      $('cfill').onclick=()=>{fill.forEach(([k,d,w])=>S.mine[k][d]=w);trimMine();closeSheet();render(true);save();toast(`${fill.length} dage udfyldt fra kalenderen`)};
+      $('cno').onclick=()=>{trimMine();closeSheet();render(true);save()};
+    });
+    render(true);
+  },1300);
+}
+function trimMine(){KIDS().forEach(k=>DK.forEach(d=>{const w=S.mine[k.id][d];if(!w)return;const evs=evFor(k.id,d);if(evs.some(e=>e.s<w[1]&&e.e>w[0])){const fw=freeWin(k.id,d);const o=fw&&ov(w,fw);if(o)S.mine[k.id][d]=o;else if(fw)S.mine[k.id][d]=fw;else delete S.mine[k.id][d]}}))}
+function demoRem(p){
+  if(!p)p=S.plays.filter(x=>x.kid===S.kid&&upcoming(x)&&!x.st&&(x.host==='os'||x.me==='ja')).sort((a,b)=>a.d<b.d?-1:1)[0];
+  if(!p){notify('Ingen aftaler endnu','Når I har en aftale, får I besked dagen før og 30 minutter før.');return}
+  const kid=S.kids[p.kid],who=listN(pIds(p).map(F).filter(Boolean).map(f=>f.name));
+  if(S.remind.day&&off(p.d)>=1)notify(`I morgen kl. ${fmt(p.s)}: ${kid.name} leger med ${who}`,`${p.place}. Aflevering ${fmt(p.drop?p.drop.t:p.s)} (${p.drop?p.drop.who:''}), afhentning ${fmt(p.pick?p.pick.t:p.e)} (${p.pick?p.pick.who:''}).`);
+  else notify(`Om 30 min: ${kid.name} leger med ${who}`,`${p.place}${p.addr?', '+p.addr:''}. Afhentning kl. ${fmt(p.pick?p.pick.t:p.e)}.`);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='kid'){S.kid=b.dataset.id;S.picked=[];S.filter='alle';render();save()}
+  else if(a==='day'){S.sel=b.dataset.k;S.picked=[];render();save();const d=document.querySelector(`.day[data-k="${S.sel}"]`);d&&d.scrollIntoView({inline:'nearest',block:'nearest'})}
+  else if(a==='filter'){S.filter=b.dataset.c;render();save()}
+  else if(a==='agef'){S.age=b.dataset.a;render();save()}
+  else if(a==='pickf'){const id=b.dataset.id;S.picked=S.picked.includes(id)?S.picked.filter(x=>x!==id):S.picked.concat(id);b.setAttribute('aria-pressed',S.picked.includes(id));renderCTA()}
+  else if(a==='book')book();
+  else if(a==='askall')askAll();
+  else if(a==='sugbook'){S.sel=b.dataset.k;S.picked=[b.dataset.id];render(true);save();book()}
+  else if(a==='quick'){S.mine[S.kid][b.dataset.k]=b.dataset.w.split(',').map(Number);render(true);save();toast(`${K().name} er meldt ledig`)}
+  else if(a==='editday')editDay(b.dataset.k);
+  else if(a==='nextfree'){const k=DK.find(x=>x>S.sel&&myFriends().some(f=>ageOk(f)&&ov(S.mine[S.kid][x]||f.avail[x],f.avail[x])&&(S.filter==='alle'||f.circles.includes(S.filter))));if(k){S.sel=k;S.picked=[];render();save()}else toast('Ingen ledige venner de næste to uger')}
+  else if(a==='ans'){const p=S.plays.find(x=>x.id===b.dataset.id);p.me=b.dataset.v;if(p.me==='ja'&&p.host!=='os'){const h=F(p.host);if(h)h.host.them++}render(true);save();if(p.me==='ja')confetti();toast(p.me==='ja'?`${K().name} er meldt til`:'Svar sendt: kan ikke')}
+  else if(a==='cancel'){const p=S.plays.find(x=>x.id===b.dataset.id);S.plays=S.plays.filter(x=>x.id!==b.dataset.id);render(true);save();toast(p&&p.st==='forslag'?'Sprunget over denne uge':p&&p.st==='spørger'?'Forespørgslen er trukket tilbage':'Aftalen er aflyst, og forældrene har fået besked')}
+  else if(a==='confser'){const p=S.plays.find(x=>x.id===b.dataset.id);delete p.st;render(true);save();toast('Invitation sendt til '+listN(p.guests.map(g=>F(g.id)?F(g.id).name:'')));simulate(p.id)}
+  else if(a==='mkopen'){const p=S.plays.find(x=>x.id===b.dataset.id);p.open=true;p.max=Math.max(p.max,p.guests.length+3);p.circles=[...new Set(p.guests.flatMap(g=>F(g.id)?F(g.id).circles:[]))];render(true);save();toast('Legen er nu åben for flere')}
+  else if(a==='weekfill'){let n=0;DK.slice(0,7).forEach(k=>{if(!isWe(k)&&!S.mine[S.kid][k]){S.mine[S.kid][k]=freeWin(S.kid,k)||[14,17];n++}});render(true);save();toast(n?`${n} hverdage tilføjet`:'Allerede ledig alle hverdage')}
+  else if(a==='autofill'){let n=0;DK.forEach(k=>{if(!S.mine[S.kid][k]&&!isWe(k)){const w=freeWin(S.kid,k);if(w){S.mine[S.kid][k]=w;n++}}});trimMine();render(true);save();toast(n?`${n} dage udfyldt fra kalenderen`:'Kalenderen er allerede brugt')}
+  else if(a==='share'){const sh=K().share,c=b.dataset.c;sh[c]=sh[c]?0:1;b.setAttribute('aria-pressed',!!sh[c]);save()}
+  else if(a==='unhide'){const k=K();k.hidden=k.hidden.filter(x=>x!==b.dataset.id);render(true);save()}
+  else if(a==='friend')friendSheet(b.dataset.id);
+  else if(a==='addf')addFriend();
+  else if(a==='approve'){const f=F(b.dataset.id);f.status='ven';render(true);save();confetti();toast(`${f.name} og ${K().name} er nu venner · kontaktkort delt`)}
+  else if(a==='reject'){S.friends=S.friends.filter(x=>x.id!==b.dataset.id);render(true);save();toast('Anmodningen er afvist')}
+  else if(a==='rate'){const p=S.past.find(x=>x.id===b.dataset.id),v=+b.dataset.v,prev=p.rating||0;p.rating=v;pIds(p).forEach(id=>{const f=F(id);if(f){f.rating+=v-prev;f.last=Math.min(f.last,-off(p.d))}});render(true);save();toast(v>0?'Tak! Vi foreslår dem oftere':'Tak for svaret. Vi foreslår dem sjældnere')}
+  else if(a==='wish'){const k=K(),id=b.dataset.id;k.wish=k.wish.includes(id)?k.wish.filter(x=>x!==id):k.wish.concat(id);render(true);save()}
+  else if(a==='editkort')editKort();
+  else if(a==='editfam')editFam();
+  else if(a==='calc')calConnect(b.dataset.c);
+  else if(a==='calx'){S.cal[b.dataset.c]=false;render(true);save();toast('Kalenderen er afbrudt')}
+  else if(a==='rem'){S.remind[b.dataset.r]=flip(b);save()}
+  else if(a==='demorem')demoRem(b.dataset.id?S.plays.find(x=>x.id===b.dataset.id):null);
+  else if(a==='tab')go(b.dataset.t);
+  else if(a==='reset'){S=seed();save();go('hjem');toast('Demoen er nulstillet')}
+});
+$('notif').addEventListener('click',()=>$('notif').classList.remove('on'));
+$('scrim').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const fromHash=()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==S.tab){closeSheet();go(t)}};
+window.addEventListener('hashchange',fromHash);
+const h0=location.hash.slice(1);if(TABS.includes(h0))S.tab=h0;
+render();
+try{if(!sessionStorage.getItem('lg-rem')){sessionStorage.setItem('lg-rem','1');setTimeout(()=>demoRem(),1600)}}catch(e){setTimeout(()=>demoRem(),1600)}
+}
+</script>
+</body>
+</html>

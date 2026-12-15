@@ -1,0 +1,25 @@
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editorer
+.vscode/
+.idea/
+*.swp
+
+# Node (hvis vi senere går over til Expo/Vite)
+node_modules/
+dist/
+build/
+.expo/
+npm-debug.log*
+yarn-error.log*
+
+# Hemmeligheder: må aldrig på GitHub
+.env
+.env.*
+!.env.example
+
+# Hallmark-arbejdsfiler (log og screenshots fra design-kørsler)
+.hallmark/
