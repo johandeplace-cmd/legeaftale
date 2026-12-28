@@ -2,9 +2,9 @@
 
 En app, der gør det let for forældre at aftale legeaftaler mellem deres børn og vennerne. Forældrene melder, hvornår barnet er ledigt, og kan se, hvilke venner i vennekredsen der er ledige på samme tid.
 
-> **Status:** klikbar prototype. Alt kører i browseren med opdigtede data, der er ingen server, og intet bliver delt med andre.
+Rigtige familier kan oprette en konto, blive venner via et link og aftale lege. Appen åbnes i browseren på telefonen og kan lægges på hjemmeskærmen.
 
-**Prøv den:** https://johandeplace-cmd.github.io/legeaftale/
+**Demo med opdigtede data:** https://johandeplace-cmd.github.io/legeaftale/
 
 <p>
   <img src="assets/ledige.png" alt="Ledige venner" width="260">
@@ -12,55 +12,67 @@ En app, der gør det let for forældre at aftale legeaftaler mellem deres børn 
   <img src="assets/venner.png" alt="Venner" width="260">
 </p>
 
-## Hvad kan prototypen?
+## Hvad kan appen?
 
-- **Ledige:** se hvilke venner der er ledige samtidig med dit barn, filtreret efter kreds (skole, fritid, familie, lokalområdet) og alder
-- **Min tid:** meld barnets ledige tider dag for dag, eller hent dem fra kalenderen
+- **Ledige:** se hvilke venner der er ledige samtidig med dit barn, filtreret efter kreds og alder
+- **Min tid:** meld ledig dag for dag, og træk optaget tid fra Google, Apple eller Outlook fra (iCal-link)
 - **Aftaler:** invitationer, faste lege, åben leg med pladser og "Er I frie i dag?", hvor første ja vinder
-- **Venner:** vennekredse, venneanmodninger, som begge familier skal godkende, og mulighed for at skjule ledighed for bestemte venner
-- **Familie:** barnekort (allergier, kæledyr, hvem må hente), kontaktkort og påmindelser
-
-Alderen styrer blandt andet filtre, forslag, anbefalet længde på legen, og om barnet må gå selv.
+- **Venner:** invitationslink til en familie eller en hel klasse. Begge familier skal godkende, før noget deles
+- **Familie:** flere børn, begge forældre, barnekort, kontaktkort, påmindelser og kalenderabonnement
+- **Privatliv:** hent alle data, eller slet kontoen, direkte i appen
 
 ## Kør lokalt
 
-Det er én HTML-fil uden byggetrin:
+Kræver Node 22 eller nyere.
 
 ```bash
-# Åbn direkte
-open index.html
-
-# eller med en lille webserver
-python3 -m http.server 8000
-# gå til http://localhost:8000
+npm ci
+npm run dev    # http://localhost:8787 med en lokal database
+npm test
 ```
 
-Prototypen gemmer sin tilstand i browserens `localStorage` under nøglen `legeaftale-proto`. Ryd den for at starte forfra.
+## Læg den online
+
+Appen er én Cloudflare Worker med en D1-database. EU-jurisdiktionen kan kun vælges, når databasen oprettes.
+
+```bash
+npx wrangler login
+npx wrangler d1 create legeaftale --jurisdiction eu   # sæt database_id i wrangler.jsonc
+npm run deploy
+```
+
+Sæt `CONTACT` i `wrangler.jsonc` til en e-mail, som forældre kan skrive til. Den vises på privatlivssiden.
 
 ## Mappestruktur
 
 ```
 .
-├── index.html               # hele prototypen (HTML, CSS og JS i én fil)
-├── assets/                  # screenshots til README
-├── docs/
-│   └── ROADMAP.md           # køreplan
-├── .github/workflows/
-│   └── pages.yml            # udgiver på GitHub Pages ved push til main
-├── .editorconfig
-└── .gitignore
+├── public/        # selve appen: HTML, CSS, JS, service worker (intet byggetrin)
+├── src/           # serveren: login, handlinger, push, kalender og påmindelser
+│   └── state.js   # afgør, hvad en familie må se om andre
+├── migrations/    # databasens tabeller
+├── test/          # test af server og kalender
+└── demo/          # den oprindelige prototype, udgives på GitHub Pages
 ```
+
+## Sikkerhed kort
+
+- Adgangskoden strækkes på telefonen (PBKDF2, 600.000 runder), og serveren gemmer kun en saltet hash af resultatet.
+- Der sendes ingen e-mails. En glemt adgangskode nulstilles med den gendannelseskode, man får ved oprettelsen.
+- Push-beskeder sendes uden indhold. Telefonen henter selv teksten.
 
 ## Design
 
-Udseendet følger temaet **Hum** fra [Hallmark](https://github.com/Nutlope/hallmark): kornet cremefarvet papir, iturevne kanter, knapper som karton og skrifttypen Chillax. Pæregul er handlinger og "ledig", koral markerer fælles tid, blå er links, og mint betyder ja. De tegnede børneavatarer er bevaret. Mørk tilstand følger telefonens indstilling.
+Udseendet følger temaet **Hum** fra [Hallmark](https://github.com/Nutlope/hallmark): kornet cremefarvet papir, iturevne kanter, knapper som karton. Appen bruger skrifttypen Fredoka, som ligger lokalt, så besøg ikke deles med skrifttjenester. Demoen bruger Chillax. Pæregul er handlinger og "ledig", koral markerer fælles tid, blå er links, og mint betyder ja. De tegnede børneavatarer er bevaret. Mørk tilstand følger telefonens indstilling.
 
-Designvalgene står i den første CSS-kommentar i `index.html`. Tjek med:
+Designvalgene står i de første CSS-kommentarer i `public/style.css`. Tjek med:
 
 ```bash
-node <hallmark-mappe>/scripts/sloplint.mjs index.html --scope app --genre playful
+node <hallmark-mappe>/scripts/sloplint.mjs demo/index.html --scope app --genre playful
 ```
 
 ## Licens
 
 Ikke valgt endnu.
+
+`public/vendor/ical.min.js` er [ical.js](https://github.com/kewisch/ical.js) (MPL-2.0). Fredoka er under SIL Open Font License.

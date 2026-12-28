@@ -23,3 +23,7 @@ yarn-error.log*
 
 # Hallmark-arbejdsfiler (log og screenshots fra design-kørsler)
 .hallmark/
+
+# Wrangler (lokal database og cache)
+.wrangler/
+.dev.vars*
