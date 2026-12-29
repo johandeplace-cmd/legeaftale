@@ -44,6 +44,7 @@ export async function loadState(env, user) {
   const windows = id => Object.fromEntries((aBy[id] || []).map(a => [a.d, [a.s, a.e]]));
   const rate = Object.fromEntries(ratings.map(r => [r.play_id + r.kid_id, r.v]));
   const linkOf = Object.fromEntries(links.map(l => [l.kid + l.id, l]));
+  const venFam = new Set(links.filter(l => l.status === 'ven').map(l => l.family_id));
   const people = {};
 
   const out = { upcoming: [], past: [] };
@@ -70,8 +71,8 @@ export async function loadState(env, user) {
     gs.forEach(g => (people[g.kid_id] ??= { id: g.kid_id, name: g.name }));
     if (p.venue_id) people[p.venue_id] ??= { id: p.venue_id, name: p.v_name };
     const home = p.venue_id && p.v_fam === fid;
-    // En privat adresse vises først, når man er med, eller når det er værten selv, der har inviteret.
-    const seeAddr = !p.venue_id || home || meSt === 'ja' || (meSt === 'afventer' && p.venue_id === p.kid_id);
+    // En privat adresse vises kun for familiens nuværende venner, og først når man er med, eller når værten selv har inviteret.
+    const seeAddr = home || (venFam.has(p.v_fam) && (meSt === 'ja' || (meSt === 'afventer' && p.venue_id === p.kid_id)));
     return {
       id: p.id + ':' + me, kid: me, d: p.d, s: p.s, e: p.e, host: own ? 'os' : p.kid_id, me: own ? undefined : meSt,
       guests: gs.map(g => ({ id: g.kid_id, st: g.st })), taken: 1 + all.filter(g => g.st === 'ja' || g.st === 'afventer').length,
@@ -116,6 +117,7 @@ export async function loadState(env, user) {
     }])),
     mine: Object.fromEntries(kids.map(k => [k.id, windows(k.id)])),
     friends, people, plays: out.upcoming, past: out.past,
+    adults: users.filter(u => u.id !== user.id).map(u => ({ id: u.id, name: u.name })),
     fam: { parents: users.map(u => [u.name, u.phone, u.email]), addr: fam[0].addr, note: fam[0].note },
     remind: { day: !!fam[0].remind_day, min: !!fam[0].remind_min },
     feed: `/cal/${fam[0].feed}.ics`, calendars: cals, notes: notes.reverse(),

@@ -215,3 +215,82 @@ test('kalender, eksport og sletning', async () => {
   assert.equal(b.state.notes.at(-1).title, 'Legeaftale aflyst');
   assert.equal(await db.prepare("SELECT count(*) n FROM kids WHERE name = 'Xander'").first('n'), 0);
 });
+
+test('en fjernet ven mister adressen, også i gamle lege og i kalenderen', async () => {
+  const a = await family(mf, 'Åse', 'Åge'), b = await family(mf, 'Bent', 'Bodil'), c = await family(mf, 'Cleo', 'Carlo');
+  await befriend(a, b); await befriend(a, c); await befriend(b, c);
+  await a.ok('fam.save', { name: 'Åse', addr: 'Gammelvej 1' });
+  await a.ok('play.create', play(a, [b.kid]));
+  await b.load(); await b.ok('play.answer', { id: b.state.plays[0].id, v: 'ja' });
+  assert.equal(b.state.plays[0].addr, 'Gammelvej 1');
+  const past = b.state.plays[0].id.split(':')[0];
+  await c.ok('play.create', play(c, [a.kid, b.kid], { venue: a.kid, d: day(3) }));
+  await b.load(); await b.ok('play.answer', { id: b.state.plays.find(p => p.d === day(3)).id, v: 'ja' });
+  const feed = async p => (await mf.dispatchFetch(ORIGIN + p.state.feed)).text();
+  assert.match(await feed(b), /Gammelvej 1/);
+
+  await db.prepare('UPDATE plays SET d = ? WHERE id = ?').bind(day(-3), past).run();
+  await b.ok('play.create', play(b, [a.kid], { venue: a.kid, d: day(4) }));
+  await a.ok('friend.remove', { kid: a.kid, friend: b.kid });
+  await a.ok('fam.save', { name: 'Åse', addr: 'Nyvej 2' });
+  await b.load();
+  assert.equal(b.state.past.length, 1, 'legen står stadig i historikken');
+  assert.equal(b.state.plays.length, 2);
+  assert.equal(b.state.plays.find(p => p.d === day(4)).place, 'Sted aftales', 'legen er ikke længere hos den fjernede ven');
+  assert.doesNotMatch(JSON.stringify(b.state), /Gammelvej|Nyvej/);
+  assert.doesNotMatch(await feed(b), /Gammelvej|Nyvej/);
+  await a.load();
+  assert.equal(a.state.past[0].addr, 'Nyvej 2');
+  assert.match(await feed(a), /Nyvej 2/);
+});
+
+test('en gæst, der ikke er ven med værtsfamilien, ser ikke adressen', async () => {
+  const host = await family(mf, 'Holdvært', 'Dan'), v = await family(mf, 'Stedvært', 'Emil'), g = await family(mf, 'Holdgæst', 'Freja');
+  await befriend(host, v); await befriend(host, g);
+  await v.ok('fam.save', { name: 'Evy', addr: 'Skjultvej 5' });
+  await host.ok('play.create', play(host, [v.kid, g.kid], { venue: v.kid }));
+  await g.load(); await g.ok('play.answer', { id: g.state.plays[0].id, v: 'ja' });
+  const hidden = async () => {
+    await g.load();
+    assert.equal(g.state.plays.length, 1);
+    assert.doesNotMatch(JSON.stringify(g.state), /Skjultvej/);
+    assert.doesNotMatch(await (await mf.dispatchFetch(ORIGIN + g.state.feed)).text(), /Skjultvej/);
+  };
+  await hidden();
+  await v.load(); const id = v.state.plays[0].id;
+  await v.ok('play.answer', { id, v: 'nej' }); await hidden();
+  await v.ok('play.answer', { id, v: 'ja' }); await hidden();
+  await host.load();
+  assert.equal(host.state.plays[0].addr, 'Skjultvej 5', 'vennen ser den stadig');
+});
+
+test('en voksen kan lukkes ude, og kalenderlinket kan skiftes', async () => {
+  const a = await family(mf, 'Gerda', 'Gustav'), fremmed = await family(mf, 'Hugo', 'Hilda');
+  const join = async name => {
+    const { code } = await a.ok('invite.create', { type: 'voksen' }), p = new Parent(mf);
+    await p.ok('signup', { name, email: name.toLowerCase() + '@eksempel.dk', key: key(name), consent: true, join: code });
+    return p;
+  };
+  const alive = async f => (await (await mf.dispatchFetch(ORIGIN + f)).text()).includes('X-WR-CALNAME') && (await db.prepare('SELECT 1 FROM families WHERE feed = ?').bind(f.slice(5, -4)).first()) !== null;
+  const ex = await join('Ivan'), old = ex.state.feed;
+  await a.load();
+  assert.deepEqual(a.state.adults.map(x => x.name), ['Ivan']);
+  const id = a.state.adults[0].id, { code } = await ex.ok('invite.create', { type: 'voksen' });
+  assert.equal((await fremmed.post('adult.remove', { id })).status, 404);
+  assert.equal((await a.post('adult.remove', { id: a.state.me.id })).status, 400);
+  await a.ok('adult.remove', { id });
+  assert.equal((await ex.raw('/api/state')).status, 401);
+  assert.equal((await ex.post('login', { email: 'ivan@eksempel.dk', key: key('Ivan') })).status, 401);
+  assert.equal((await new Parent(mf).raw('/api/invite/' + code)).status, 410, 'den udelukkedes voksen-link er dødt');
+  assert.notEqual(a.state.feed, old);
+  assert.equal(await alive(old), false);
+  assert.equal(await alive(a.state.feed), true);
+
+  const two = await join('Jens'), f2 = two.state.feed;
+  await two.ok('account.delete');
+  await a.load();
+  assert.notEqual(a.state.feed, f2, 'linket skiftes også, når en voksen sletter sig selv');
+  const f3 = a.state.feed;
+  await a.ok('feed.rotate');
+  assert.notEqual(a.state.feed, f3);
+});

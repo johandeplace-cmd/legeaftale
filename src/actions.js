@@ -5,6 +5,8 @@ import { canSeeOpen } from './state.js';
 
 /* Hver handling får { env, ctx, user, b } og må kun røre ved familiens egne børn. ownKid og ownPlay håndhæver det. */
 const db = (env, sql, ...a) => env.DB.prepare(sql).bind(...a);
+const newFeed = (env, fid) => db(env, 'UPDATE families SET feed = ? WHERE id = ?', rand(24), fid);
+const shutOut = (env, fid) => [newFeed(env, fid), db(env, "DELETE FROM invites WHERE family_id = ? AND type = 'voksen'", fid)];
 const ownKid = async ({ env, user }, id) =>
   (await db(env, 'SELECT * FROM kids WHERE id = ? AND family_id = ?', text(id, 40), user.family_id).first()) || fail('Barnet findes ikke', 404);
 const link = (env, a, b) => db(env, 'SELECT * FROM links WHERE kid_id = ? AND friend_id = ?', a, b).first();
@@ -68,6 +70,20 @@ export const actions = {
   async 'remind.set'({ env, user, b }) {
     await db(env, 'UPDATE families SET remind_day = ?, remind_min = ? WHERE id = ?', b.day ? 1 : 0, b.min ? 1 : 0, user.family_id).run();
   },
+  async 'feed.rotate'({ env, user }) {
+    await newFeed(env, user.family_id).run();
+  },
+  /** Lukker en anden voksen ude: konto, sessioner og push ryger, og kalenderlink og ubrugte voksen-links holder op med at virke. */
+  async 'adult.remove'({ env, user, b }) {
+    const id = text(b.id, 40);
+    if (id === user.id) fail('Du kan slette din egen konto nederst under Familie');
+    const [r] = await env.DB.batch([
+      // Fjerner to voksne hinanden samtidig, vinder den første, så familien aldrig står uden voksne.
+      db(env, 'DELETE FROM users WHERE id = ?1 AND family_id = ?2 AND EXISTS (SELECT 1 FROM users WHERE id = ?3)', id, user.family_id, user.id),
+      ...shutOut(env, user.family_id),
+    ]);
+    if (!r.meta.changes) fail('Den voksne er allerede fjernet', 404);
+  },
   async 'avail.set'(c) {
     const k = await ownKid(c, c.b.kid), days = Object.entries(c.b.days || {});
     if (!days.length || days.length > HORIZON) fail('Vælg mindst én dag');
@@ -123,6 +139,8 @@ export const actions = {
       db(env, 'DELETE FROM links WHERE (kid_id = ?1 AND friend_id = ?2) OR (kid_id = ?2 AND friend_id = ?1)', k.id, f),
       db(env, `DELETE FROM guests WHERE (kid_id = ?1 AND play_id IN (SELECT id FROM plays WHERE kid_id = ?2 AND d >= ?3))
         OR (kid_id = ?2 AND play_id IN (SELECT id FROM plays WHERE kid_id = ?1 AND d >= ?3))`, k.id, f, today),
+      db(env, `UPDATE plays SET venue_id = NULL, place = 'Sted aftales', addr = '' WHERE d >= ?3
+        AND ((kid_id = ?1 AND venue_id = ?2) OR (kid_id = ?2 AND venue_id = ?1))`, k.id, f, today),
     ]);
   },
   async 'friend.update'(c) {
@@ -262,7 +280,7 @@ async function tellCancelled({ env, ctx, user }, kidIds) {
 export async function deleteAccount(c) {
   const { env, user } = c;
   const others = await db(env, 'SELECT count(*) n FROM users WHERE family_id = ? AND id <> ?', user.family_id, user.id).first('n');
-  if (others) return db(env, 'DELETE FROM users WHERE id = ?', user.id).run();
+  if (others) return env.DB.batch([db(env, 'DELETE FROM users WHERE id = ?', user.id), ...shutOut(env, user.family_id)]);
   const kids = (await db(env, 'SELECT id FROM kids WHERE family_id = ?', user.family_id).all()).results.map(k => k.id);
   await tellCancelled(c, kids);
   await db(env, 'DELETE FROM families WHERE id = ?', user.family_id).run();
