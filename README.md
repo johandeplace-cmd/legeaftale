@@ -33,13 +33,14 @@ npm test
 
 ## Læg den online
 
-Appen er én Cloudflare Worker med en D1-database. EU-jurisdiktionen kan kun vælges, når databasen oprettes.
+Appen ligger på https://legeaftale.vorestavle.workers.dev som én Cloudflare Worker med en D1-database i EU. Udgiv ændringer sådan:
 
 ```bash
 npx wrangler login
-npx wrangler d1 create legeaftale --jurisdiction eu   # sæt database_id i wrangler.jsonc
 npm run deploy
 ```
+
+På en anden Cloudflare-konto skal databasen først oprettes med `npx wrangler d1 create legeaftale --jurisdiction eu`, og `database_id` rettes i `wrangler.jsonc`. EU-jurisdiktionen kan kun vælges ved oprettelsen.
 
 Sæt `CONTACT` i `wrangler.jsonc` til en e-mail, som forældre kan skrive til. Den vises på privatlivssiden.
 

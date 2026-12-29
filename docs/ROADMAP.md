@@ -19,7 +19,7 @@
 - [x] Rigtig kalendersynk via iCal (Google, Apple, Outlook)
 - [x] Push-beskeder og påmindelser
 - [x] Privatliv: samtykke, eksport og sletning
-- [ ] Læg den online
+- [x] Læg den online
 - [ ] Prøv den på en rigtig iPhone og Android, også push
 - [ ] Kontakt-e-mail på privatlivssiden
 - [ ] Nulstil adgangskode via e-mail (kræver eget domæne)
