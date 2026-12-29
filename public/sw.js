@@ -1,5 +1,5 @@
 /* Netværk først, og sidste kendte udgave af appens egne filer, hvis nettet mangler. Familiens data caches aldrig. */
-const CACHE = 'legeaftale-1';
+const CACHE = 'legeaftale-2';
 const SHELL = ['/', '/style.css', '/js/app.js', '/js/api.js', '/js/calendar.js', '/fonts/fredoka.woff2', '/icon.svg'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });

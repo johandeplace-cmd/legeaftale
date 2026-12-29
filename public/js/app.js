@@ -548,20 +548,27 @@ function apply(st){
   if(top!==seen)LS.set('seen',top||1);
   if(day&&day!==DK[0])calendars();
 }
-/** Udfører en handling på serveren. Returnerer svaret, eller null hvis den fejlede. */
-async function act(name,body,msg,btn,keep){
-  if(act.busy)return null;
-  act.busy=true;btn?.setAttribute('aria-busy','true');
-  try{
-    const r=await post(name,body);
-    apply(r.state);if(!keep)closeSheet();render(true);if(msg)toast(msg);
-    return r;
-  }catch(e){
-    if(e.status===401)gate('login');
-    toast(e.message);
-    if([404,409,410].includes(e.status))refresh();
-    return null;
-  }finally{act.busy=false;btn?.removeAttribute('aria-busy')}
+/** Udfører en handling på serveren. Returnerer svaret, eller null hvis den fejlede.
+    Handlinger sendes én ad gangen; et dobbelttryk tæller kun én gang. */
+let last=Promise.resolve(),lastKey=null,waiting=0;
+function act(name,body,msg,btn,keep){
+  const key=name+JSON.stringify(body);
+  if(key===lastKey)return Promise.resolve(null);
+  lastKey=key;waiting++;act.busy=true;btn?.setAttribute('aria-busy','true');
+  const sheet=$('sheet');
+  const run=async()=>{
+    try{
+      const r=await post(name,body);
+      apply(r.state);if(!keep&&$('sheet')===sheet)closeSheet();render(true);if(msg)toast(msg);
+      return r;
+    }catch(e){
+      if(e.status===401)gate('login');
+      toast(e.message);
+      if([404,409,410].includes(e.status))setTimeout(refresh);
+      return null;
+    }finally{act.busy=--waiting>0;if(!waiting)lastKey=null;btn?.removeAttribute('aria-busy')}
+  };
+  return last=last.then(run);
 }
 async function refresh(){
   if(GATE||act.busy)return;
