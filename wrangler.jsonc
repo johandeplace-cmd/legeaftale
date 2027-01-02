@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "legeaftale",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/cal/*"]
+  },
+  // Databasen er oprettet med EU-jurisdiktion, som kun kan vælges ved oprettelsen:
+  //   npx wrangler d1 create legeaftale --jurisdiction eu
+  // Bruger du en anden konto, så sæt dens "database_id" herunder.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "legeaftale", "database_id": "21fac301-09a4-49cb-89c3-75fbb10cb4b9", "migrations_dir": "migrations" }
+  ],
+  // Påmindelser: lege starter på hele og halve timer.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "CONTACT": "" },
+  "observability": { "enabled": true }
+}

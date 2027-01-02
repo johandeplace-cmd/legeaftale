@@ -13,9 +13,14 @@
 - [ ] Se den på en rigtig telefon med Chillax-skriften indlæst
 
 ## Fase 3: Rigtig app
-- [ ] Vælg platform (PWA eller Expo/React Native)
-- [ ] Fælles backend til familier, venskaber og ledighed (fx Supabase)
-- [ ] Login for forældre og invitation af andre familier
-- [ ] Rigtig kalendersynk (Google/Apple; Aula undersøges)
-- [ ] Push-notifikationer
-- [ ] GDPR: børns data, samtykke og sletning
+- [x] Platform: webapp på hjemmeskærmen (PWA)
+- [x] Fælles server og database (Cloudflare Workers og D1)
+- [x] Login for forældre og invitation af andre familier
+- [x] Rigtig kalendersynk via iCal (Google, Apple, Outlook)
+- [x] Push-beskeder og påmindelser
+- [x] Privatliv: samtykke, eksport og sletning
+- [x] Læg den online
+- [ ] Prøv den på en rigtig iPhone og Android, også push
+- [ ] Kontakt-e-mail på privatlivssiden
+- [ ] Nulstil adgangskode via e-mail (kræver eget domæne)
+- [ ] Aula (kræver en aftale eller et iCal-link fra Aula)
