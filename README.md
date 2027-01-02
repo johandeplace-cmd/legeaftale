@@ -1,4 +1,4 @@
-# Legeaftale
+# plaY.mate
 
 En app, der gør det let for forældre at aftale legeaftaler mellem deres børn og vennerne. Forældrene melder, hvornår barnet er ledigt, og kan se, hvilke venner i vennekredsen der er ledige på samme tid.
 

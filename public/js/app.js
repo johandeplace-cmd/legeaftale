@@ -94,7 +94,7 @@ function freeWin(kid,k){
 }
 
 function toast(t){const el=$('toast');$('toastt').textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),3400)}
-function notify(title,text){const n=$('notif');n.innerHTML=`<span class="ai"><svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="var(--act)"/><circle cx="10.5" cy="12.5" r="1.5" fill="var(--on-act)"/><circle cx="17.5" cy="12.5" r="1.5" fill="var(--on-act)"/><path d="M10 16.5q4 3.6 8 0" stroke="var(--on-act)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><div><small>Legeaftale, nu</small><b>${esc(title)}</b><span>${esc(text)}</span></div>`;n.classList.add('on');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('on'),5200)}
+function notify(title,text){const n=$('notif');n.innerHTML=`<span class="ai"><svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="var(--act)"/><circle cx="10.5" cy="12.5" r="1.5" fill="var(--on-act)"/><circle cx="17.5" cy="12.5" r="1.5" fill="var(--on-act)"/><path d="M10 16.5q4 3.6 8 0" stroke="var(--on-act)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><div><small>plaY.mate, nu</small><b>${esc(title)}</b><span>${esc(text)}</span></div>`;n.classList.add('on');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('on'),5200)}
 function confetti(){
   if(reduce)return;const app=$('app'),cols=['var(--loud)','var(--act)','var(--blue)','var(--mint)','var(--k-fritid)','var(--sugar)'];
   for(let i=0;i<30;i++){const s=document.createElement('span');s.className='cf';const a=Math.random()*Math.PI*2,d=90+Math.random()*130;s.style.cssText=`background:${cols[i%cols.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+120}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*80}ms`;app.appendChild(s);setTimeout(()=>s.remove(),1300)}
@@ -448,13 +448,13 @@ function addFriend(){
     $('asave').onclick=async e=>{
       const c=chosen('ac');if(!c.length){toast('Vælg mindst én kreds');return}
       const r=await act('invite.create',{type:'ven',kid:kid.id,circles:c,tag:$('at2').value},null,e.currentTarget);
-      if(r)shareLink('Linket er klar',`Skal ${kid.name} og dit barn lege? Vi bruger Legeaftale til at finde tid:`,`${location.origin}/#v=${r.code}`,'Linket virker i 30 dage. Det viser kun fornavne.',`<button class="lnk" id="lrev">Slå alle vores links fra</button>`);
+      if(r)shareLink('Linket er klar',`Skal ${kid.name} og dit barn lege? Vi bruger plaY.mate til at finde tid:`,`${location.origin}/#v=${r.code}`,'Linket virker i 30 dage. Det viser kun fornavne.',`<button class="lnk" id="lrev">Slå alle vores links fra</button>`);
     };
   });
 }
 async function addParent(b){
   const r=await act('invite.create',{type:'voksen'},null,b);
-  if(r)shareLink('Tilføj en voksen til familien','Kom med i vores familie i Legeaftale:',`${location.origin}/#f=${r.code}`,'<b>Send kun linket til en voksen i jeres egen familie.</b> Den, der åbner det, kan se og ændre alt om jeres børn. Det virker én gang og i to dage.');
+  if(r)shareLink('Tilføj en voksen til familien','Kom med i vores familie i plaY.mate:',`${location.origin}/#f=${r.code}`,'<b>Send kun linket til en voksen i jeres egen familie.</b> Den, der åbner det, kan se og ændre alt om jeres børn. Det virker én gang og i to dage.');
 }
 async function acceptInvite(code){
   let i;

@@ -1,5 +1,5 @@
 /* Netværk først, og sidste kendte udgave af appens egne filer, hvis nettet mangler. Familiens data caches aldrig. */
-const CACHE = 'legeaftale-3';
+const CACHE = 'legeaftale-4';
 const SHELL = ['/', '/style.css', '/js/app.js', '/js/api.js', '/js/calendar.js', '/fonts/fredoka.woff2', '/icon.svg'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); });
@@ -32,7 +32,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     if (r.ok) notes = (await r.json()).notes;
   } catch { /* vis den generelle besked herunder */ }
   // Telefonen kræver, at hver push viser noget.
-  if (!notes.length) notes = [{ id: 'ny', title: 'Nyt i Legeaftale', body: 'Åbn appen for at se det.', tab: 'aftaler' }];
+  if (!notes.length) notes = [{ id: 'ny', title: 'Nyt i plaY.mate', body: 'Åbn appen for at se det.', tab: 'aftaler' }];
   for (const n of notes) await self.registration.showNotification(n.title, { body: n.body, tag: 'lg-' + n.id, icon: '/icon-192.png', data: { tab: n.tab } });
   for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ refresh: 1 });
 })()));
